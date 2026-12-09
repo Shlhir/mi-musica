@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Mi Música</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#12121a;color:#eee;font-family:-apple-system,Helvetica,Arial,sans-serif}
+#app{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;height:100%;max-width:900px;margin:0 auto}
+#player{padding:18px 20px 12px;background:#1d1d2b;border-bottom:1px solid #2c2c40}
+#np{font-size:22px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np2{font-size:15px;color:#9a9ab5;margin-top:4px;min-height:18px}
+#seekrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:14px}
+#seekrow span{font-size:13px;color:#9a9ab5;width:46px;text-align:center}
+#seek{-webkit-flex:1;flex:1;height:32px}
+#controls{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;margin-top:8px}
+.btn{background:#2a2a40;color:#fff;border:0;border-radius:50%;width:56px;height:56px;margin:0 8px;font-size:22px;outline:none}
+.btn.big{width:72px;height:72px;background:#6c5ce7;font-size:30px}
+.btn.on{background:#00b894}
+#bar{padding:10px 14px;background:#161622}
+#q{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #2c2c40;background:#1d1d2b;color:#fff;font-size:17px;outline:none}
+#list{-webkit-flex:1;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.song{padding:14px 20px;border-bottom:1px solid #20202e;font-size:17px;display:-webkit-flex;display:flex}
+.song .n{width:42px;color:#6a6a88}
+.song .t{-webkit-flex:1;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song.cur{background:#26263c;color:#a29bfe}
+#msg{padding:30px;text-align:center;color:#9a9ab5;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="player">
+    <div id="np">Elige una canción</div>
+    <div id="np2"></div>
+    <div id="seekrow"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+    <div id="controls">
+      <button class="btn" id="shuf">&#8644;</button>
+      <button class="btn" id="prev">&#9198;</button>
+      <button class="btn big" id="play">&#9654;</button>
+      <button class="btn" id="next">&#9197;</button>
+      <button class="btn" id="rep">&#8635;</button>
+    </div>
+  </div>
+  <div id="bar"><input id="q" type="search" placeholder="Buscar canción..."></div>
+  <div id="list"></div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+(function () {
+  var songs = [], view = [], idx = -1, shuffle = false, repeat = false, seeking = false;
+  var audio = document.getElementById('audio');
+  var $ = function (id) { return document.getElementById(id); };
+  var listEl = $('list'), seek = $('seek');
+
+  function fmt(s) {
+    if (!s || isNaN(s)) return '0:00';
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function render() {
+    var q = $('q').value.toLowerCase(), html = '', i, s;
+    view = [];
+    for (i = 0; i < songs.length; i++) {
+      s = songs[i];
+      if (q && (s.title + ' ' + (s.artist || '')).toLowerCase().indexOf(q) === -1) continue;
+      view.push(i);
+      html += '<div class="song' + (i === idx ? ' cur' : '') + '" data-i="' + i + '"><span class="n">' +
+        (i + 1) + '</span><span class="t">' + esc(s.title) + (s.artist ? ' — ' + esc(s.artist) : '') + '</span></div>';
+    }
+    listEl.innerHTML = html || '<div id="msg">No hay canciones.</div>';
+  }
+
+  function esc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function playIndex(i) {
+    if (i < 0 || i >= songs.length) return;
+    idx = i;
+    audio.src = encodeURI(songs[i].file);
+    audio.load();
+    audio.play();
+    $('np').textContent = songs[i].title;
+    $('np2').textContent = songs[i].artist || '';
+    document.title = songs[i].title;
+    render();
+  }
+
+  function nextIdx(dir) {
+    if (!songs.length) return -1;
+    if (shuffle) return Math.floor(Math.random() * songs.length);
+    var n = idx + dir;
+    if (n >= songs.length) n = 0;
+    if (n < 0) n = songs.length - 1;
+    return n;
+  }
+
+  function setPlayIcon() { $('play').innerHTML = audio.paused ? '&#9654;' : '&#10074;&#10074;'; }
+
+  $('play').onclick = function () {
+    if (idx === -1) { playIndex(shuffle ? Math.floor(Math.random() * songs.length) : 0); return; }
+    if (audio.paused) audio.play(); else audio.pause();
+  };
+  $('next').onclick = function () { playIndex(nextIdx(1)); };
+  $('prev').onclick = function () {
+    if (audio.currentTime > 3) { audio.currentTime = 0; } else { playIndex(nextIdx(-1)); }
+  };
+  $('shuf').onclick = function () { shuffle = !shuffle; this.className = 'btn' + (shuffle ? ' on' : ''); };
+  $('rep').onclick = function () { repeat = !repeat; this.className = 'btn' + (repeat ? ' on' : ''); };
+  $('q').oninput = render;
+
+  listEl.onclick = function (e) {
+    var el = e.target;
+    while (el && el !== listEl && !(el.className || '').match(/song/)) el = el.parentNode;
+    if (el && el.getAttribute && el.getAttribute('data-i') !== null) playIndex(parseInt(el.getAttribute('data-i'), 10));
+  };
+
+  audio.addEventListener('play', setPlayIcon);
+  audio.addEventListener('pause', setPlayIcon);
+  audio.addEventListener('ended', function () {
+    if (repeat) { audio.currentTime = 0; audio.play(); } else { playIndex(nextIdx(1)); }
+  });
+  audio.addEventListener('timeupdate', function () {
+    if (seeking) return;
+    $('cur').textContent = fmt(audio.currentTime);
+    $('dur').textContent = fmt(audio.duration);
+    if (audio.duration) seek.value = Math.floor(audio.currentTime / audio.duration * 1000);
+  });
+  audio.addEventListener('error', function () {
+    $('np2').textContent = 'No se pudo cargar este archivo';
+  });
+  seek.addEventListener('touchstart', function () { seeking = true; });
+  seek.addEventListener('mousedown', function () { seeking = true; });
+  seek.addEventListener('input', function () { $('cur').textContent = fmt(audio.duration * seek.value / 1000); });
+  var endSeek = function () {
+    if (audio.duration) audio.currentTime = audio.duration * seek.value / 1000;
+    seeking = false;
+  };
+  seek.addEventListener('touchend', endSeek);
+  seek.addEventListener('mouseup', endSeek);
+  seek.addEventListener('change', endSeek);
+
+  // Cargar lista
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'songs.json?_=' + new Date().getTime(), true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) return;
+    if (xhr.status === 200 || xhr.status === 0) {
+      try { songs = JSON.parse(xhr.responseText); } catch (e) { songs = []; }
+      if (!songs.length) listEl.innerHTML = '<div id="msg">La lista está vacía.<br>Genera songs.json con generar-lista.py</div>';
+      else render();
+    } else {
+      listEl.innerHTML = '<div id="msg">No se encontró songs.json</div>';
+    }
+  };
+  xhr.send();
+})();
+</script>
+</body>
+</html>
