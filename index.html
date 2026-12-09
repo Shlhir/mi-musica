@@ -82,8 +82,9 @@ html,body{margin:0;height:100%;background:#12121a;color:#eee;font-family:-apple-
   function playIndex(i) {
     if (i < 0 || i >= songs.length) return;
     idx = i;
-    audio.src = encodeURI(songs[i].file);
-    audio.load();
+    var parts = songs[i].file.split('/'), k;
+    for (k = 0; k < parts.length; k++) parts[k] = encodeURIComponent(parts[k]);
+    audio.src = parts.join('/');
     audio.play();
     $('np').textContent = songs[i].title;
     $('np2').textContent = songs[i].artist || '';
@@ -132,7 +133,8 @@ html,body{margin:0;height:100%;background:#12121a;color:#eee;font-family:-apple-
     if (audio.duration) seek.value = Math.floor(audio.currentTime / audio.duration * 1000);
   });
   audio.addEventListener('error', function () {
-    $('np2').textContent = 'No se pudo cargar este archivo';
+    var c = audio.error ? audio.error.code : '?';
+    $('np2').textContent = 'No se pudo cargar (error ' + c + ') ' + songs[idx].file;
   });
   seek.addEventListener('touchstart', function () { seeking = true; });
   seek.addEventListener('mousedown', function () { seeking = true; });
