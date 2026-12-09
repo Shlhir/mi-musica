@@ -51,45 +51,140 @@ html,body{margin:0;height:100%;background:#12121a;color:#eee;font-family:-apple-
 
 <script>
 (function () {
-  var songs = [], view = [], idx = -1, shuffle = false, repeat = false, seeking = false;
+  var songs = [], idx = -1, shuffle = false, repeat = false, seeking = false;
   var audio = document.getElementById('audio');
   var $ = function (id) { return document.getElementById(id); };
   var listEl = $('list'), seek = $('seek');
+
+  // ---- Modo respaldo: Web Audio (se activa solo si <audio> falla) ----
+  var useWA = false, ctx = null, waBuf = null, waSrc = null, waPlaying = false;
+  var waOffset = 0, waStartedAt = 0, waToken = 0, srcToken = 0, unlocked = false, timer = null;
 
   function fmt(s) {
     if (!s || isNaN(s)) return '0:00';
     var m = Math.floor(s / 60), r = Math.floor(s % 60);
     return m + ':' + (r < 10 ? '0' : '') + r;
   }
+  function esc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
 
   function render() {
     var q = $('q').value.toLowerCase(), html = '', i, s;
-    view = [];
     for (i = 0; i < songs.length; i++) {
       s = songs[i];
       if (q && (s.title + ' ' + (s.artist || '')).toLowerCase().indexOf(q) === -1) continue;
-      view.push(i);
       html += '<div class="song' + (i === idx ? ' cur' : '') + '" data-i="' + i + '"><span class="n">' +
         (i + 1) + '</span><span class="t">' + esc(s.title) + (s.artist ? ' — ' + esc(s.artist) : '') + '</span></div>';
     }
     listEl.innerHTML = html || '<div id="msg">No hay canciones.</div>';
   }
 
-  function esc(t) {
-    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function urlFor(i) {
+    var parts = songs[i].file.split('/'), k;
+    for (k = 0; k < parts.length; k++) parts[k] = encodeURIComponent(parts[k]);
+    return parts.join('/');
   }
 
+  function isPaused() { return useWA ? !waPlaying : audio.paused; }
+  function setPlayIcon() { $('play').innerHTML = isPaused() ? '&#9654;' : '&#10074;&#10074;'; }
+  function position() { return useWA ? (waPlaying ? ctx.currentTime - waStartedAt : waOffset) : audio.currentTime; }
+  function duration() { return useWA ? (waBuf ? waBuf.duration : 0) : audio.duration; }
+
+  function updateUI() {
+    if (seeking) return;
+    var d = duration(), p = position();
+    $('cur').textContent = fmt(p);
+    $('dur').textContent = fmt(d);
+    if (d) seek.value = Math.floor(p / d * 1000);
+  }
+
+  // ---- Web Audio ----
+  function initCtx() {
+    if (ctx) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    return true;
+  }
+  function unlock() {
+    if (unlocked || !ctx) return;
+    var b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
+    s.buffer = b; s.connect(ctx.destination);
+    if (s.start) s.start(0); else s.noteOn(0);
+    unlocked = true;
+  }
+  function waStart() {
+    var s = ctx.createBufferSource(), t = ++srcToken;
+    s.buffer = waBuf;
+    s.connect(ctx.destination);
+    s.onended = function () {
+      if (t !== srcToken) return;
+      waPlaying = false; waOffset = 0; setPlayIcon(); handleEnded();
+    };
+    if (s.start) s.start(0, waOffset); else s.noteGrainOn(0, waOffset, waBuf.duration - waOffset);
+    waSrc = s;
+    waStartedAt = ctx.currentTime - waOffset;
+    waPlaying = true;
+    setPlayIcon();
+  }
+  function waStop() {
+    ++srcToken;
+    if (waSrc) { try { if (waSrc.stop) waSrc.stop(0); else waSrc.noteOff(0); } catch (e) {} }
+    waPlaying = false;
+  }
+  function waPause() { if (waPlaying) { waOffset = ctx.currentTime - waStartedAt; waStop(); setPlayIcon(); } }
+  function waResume() { if (waBuf && !waPlaying) waStart(); }
+  function waSeekTo(sec) {
+    if (!waBuf) return;
+    var was = waPlaying;
+    if (was) waStop();
+    waOffset = Math.max(0, Math.min(sec, waBuf.duration - 0.1));
+    if (was) waStart();
+  }
+  function waLoad(i) {
+    var t = ++waToken;
+    waStop(); waBuf = null; waOffset = 0; setPlayIcon();
+    $('np2').textContent = 'Cargando...';
+    var x = new XMLHttpRequest();
+    x.open('GET', urlFor(i), true);
+    x.responseType = 'arraybuffer';
+    x.onload = function () {
+      if (t !== waToken) return;
+      if (x.status !== 200 && x.status !== 0) { $('np2').textContent = 'Error al descargar (' + x.status + ')'; return; }
+      ctx.decodeAudioData(x.response, function (buf) {
+        if (t !== waToken) return;
+        waBuf = buf; waOffset = 0;
+        $('np2').textContent = songs[i].artist || '';
+        waStart();
+      }, function () {
+        if (t === waToken) $('np2').textContent = 'No se pudo decodificar este archivo';
+      });
+    };
+    x.onerror = function () { if (t === waToken) $('np2').textContent = 'Error de red'; };
+    x.send();
+  }
+  function enableWA() {
+    if (useWA) return;
+    if (!initCtx()) { $('np2').textContent = 'Este navegador no puede reproducir audio'; return; }
+    useWA = true;
+    unlock();
+    if (!timer) timer = setInterval(updateUI, 250);
+    if (idx > -1) waLoad(idx);
+  }
+
+  // ---- Reproducción general ----
   function playIndex(i) {
     if (i < 0 || i >= songs.length) return;
     idx = i;
-    var parts = songs[i].file.split('/'), k;
-    for (k = 0; k < parts.length; k++) parts[k] = encodeURIComponent(parts[k]);
-    audio.src = parts.join('/');
-    audio.play();
     $('np').textContent = songs[i].title;
     $('np2').textContent = songs[i].artist || '';
     document.title = songs[i].title;
     render();
+    if (useWA) { unlock(); waLoad(i); return; }
+    initCtx(); unlock();   // prepara el respaldo dentro del toque del usuario
+    audio.src = urlFor(i);
+    audio.play();
   }
 
   function nextIdx(dir) {
@@ -101,15 +196,23 @@ html,body{margin:0;height:100%;background:#12121a;color:#eee;font-family:-apple-
     return n;
   }
 
-  function setPlayIcon() { $('play').innerHTML = audio.paused ? '&#9654;' : '&#10074;&#10074;'; }
+  function handleEnded() {
+    if (repeat) {
+      if (useWA) { waOffset = 0; waStart(); } else { audio.currentTime = 0; audio.play(); }
+    } else {
+      playIndex(nextIdx(1));
+    }
+  }
 
   $('play').onclick = function () {
     if (idx === -1) { playIndex(shuffle ? Math.floor(Math.random() * songs.length) : 0); return; }
-    if (audio.paused) audio.play(); else audio.pause();
+    if (useWA) { unlock(); if (waPlaying) waPause(); else waResume(); }
+    else { if (audio.paused) audio.play(); else audio.pause(); }
   };
   $('next').onclick = function () { playIndex(nextIdx(1)); };
   $('prev').onclick = function () {
-    if (audio.currentTime > 3) { audio.currentTime = 0; } else { playIndex(nextIdx(-1)); }
+    if (position() > 3) { if (useWA) waSeekTo(0); else audio.currentTime = 0; }
+    else playIndex(nextIdx(-1));
   };
   $('shuf').onclick = function () { shuffle = !shuffle; this.className = 'btn' + (shuffle ? ' on' : ''); };
   $('rep').onclick = function () { repeat = !repeat; this.className = 'btn' + (repeat ? ' on' : ''); };
@@ -117,37 +220,32 @@ html,body{margin:0;height:100%;background:#12121a;color:#eee;font-family:-apple-
 
   listEl.onclick = function (e) {
     var el = e.target;
-    while (el && el !== listEl && !(el.className || '').match(/song/)) el = el.parentNode;
+    while (el && el !== listEl && !(el.getAttribute && el.getAttribute('data-i') !== null)) el = el.parentNode;
     if (el && el.getAttribute && el.getAttribute('data-i') !== null) playIndex(parseInt(el.getAttribute('data-i'), 10));
   };
 
   audio.addEventListener('play', setPlayIcon);
   audio.addEventListener('pause', setPlayIcon);
-  audio.addEventListener('ended', function () {
-    if (repeat) { audio.currentTime = 0; audio.play(); } else { playIndex(nextIdx(1)); }
-  });
-  audio.addEventListener('timeupdate', function () {
-    if (seeking) return;
-    $('cur').textContent = fmt(audio.currentTime);
-    $('dur').textContent = fmt(audio.duration);
-    if (audio.duration) seek.value = Math.floor(audio.currentTime / audio.duration * 1000);
-  });
+  audio.addEventListener('ended', handleEnded);
+  audio.addEventListener('timeupdate', function () { if (!useWA) updateUI(); });
   audio.addEventListener('error', function () {
-    var c = audio.error ? audio.error.code : '?';
-    $('np2').textContent = 'No se pudo cargar (error ' + c + ') ' + songs[idx].file;
+    if (useWA || idx < 0) return;
+    enableWA();   // el reproductor normal falló: usar el respaldo
   });
+
   seek.addEventListener('touchstart', function () { seeking = true; });
   seek.addEventListener('mousedown', function () { seeking = true; });
-  seek.addEventListener('input', function () { $('cur').textContent = fmt(audio.duration * seek.value / 1000); });
+  seek.addEventListener('input', function () { $('cur').textContent = fmt(duration() * seek.value / 1000); });
   var endSeek = function () {
-    if (audio.duration) audio.currentTime = audio.duration * seek.value / 1000;
+    var d = duration();
+    if (d) { if (useWA) waSeekTo(d * seek.value / 1000); else audio.currentTime = d * seek.value / 1000; }
     seeking = false;
   };
   seek.addEventListener('touchend', endSeek);
   seek.addEventListener('mouseup', endSeek);
   seek.addEventListener('change', endSeek);
 
-  // Cargar lista
+  // ---- Cargar lista ----
   var xhr = new XMLHttpRequest();
   xhr.open('GET', 'songs.json?_=' + new Date().getTime(), true);
   xhr.onreadystatechange = function () {
