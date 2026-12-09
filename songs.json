@@ -1,10 +1,5 @@
 [
   {
-    "title": "Blowin'_in_the_Wind",
-    "artist": "",
-    "file": "Blowin'_in_the_Wind.m4a"
-  },
-  {
     "title": "Green,_Green_(feat._Barry_Mcguire)",
     "artist": "",
     "file": "Green,_Green_(feat._Barry_Mcguire).m4a"
@@ -30,19 +25,29 @@
     "file": "Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a"
   },
   {
+    "title": "Prueba",
+    "artist": "",
+    "file": "Prueba.m4a"
+  },
+  {
+    "title": "Prueba1",
+    "artist": "",
+    "file": "Prueba1.mp3"
+  },
+  {
     "title": "Silver_Threads_and_Golden_Needles",
     "artist": "",
     "file": "Silver_Threads_and_Golden_Needles.m4a"
   },
   {
+    "title": "The Little Bird",
+    "artist": "",
+    "file": "The Little Bird.m4a"
+  },
+  {
     "title": "The_Jerry_Lewis_Singers_Yesterday_And_Other_Folk_Rock_Hits",
     "artist": "",
     "file": "The_Jerry_Lewis_Singers_Yesterday_And_Other_Folk_Rock_Hits.m4a"
-  },
-  {
-    "title": "The_Little_Bird",
-    "artist": "",
-    "file": "The_Little_Bird.m4a"
   },
   {
     "title": "Walk_Right_In",
