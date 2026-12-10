@@ -120,6 +120,28 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 #app.rocola .klabel{color:#ffd98a}
 #app.rocola .key{background:linear-gradient(#fafafa,#b9b9b9);border-color:#8a8a8a;border-bottom-color:#6f6f6f;color:#333;border-radius:14px 14px 6px 6px}
 #app.rocola .key.down{background:linear-gradient(#b0b0b0,#8f8f8f)}
+/* ---- Estilos nuevos (SVG) ---- */
+.stg{display:none;width:100%;position:relative}
+.stg:before{content:"";display:block;padding-top:75%}
+.stg svg{position:absolute;top:0;left:0;width:100%;height:100%}
+#app.portatil #sg_portatil,#app.boombox #sg_boombox,#app.mini #sg_mini,#app.discman #sg_discman{display:block}
+#app.portatil #bezel,#app.boombox #bezel,#app.mini #bezel,#app.discman #bezel{display:none}
+#app.s4 #grille{display:none}
+#app.s4 .kcol{display:none}
+#app.s4 .kcol.kx{display:block;-webkit-flex:0 0 130px;flex:0 0 130px}
+#app.s4 #keys{-webkit-justify-content:center;justify-content:center}
+#app.s4 .key,#app.s4.full .key{height:46px}
+#app.s4 #deck{background:linear-gradient(160deg,#35312d,#1b1917 70%);border-color:#0d0c0b}
+#app.s4 #brand{color:#b9b2a6}
+.svgact{cursor:pointer}
+.svgact:active{opacity:.7}
+.stg svg.playing .pl{display:none}
+.stg svg:not(.playing) .pa{display:none}
+#deck{position:relative}
+#smenu{display:none;position:absolute;right:16px;top:46px;z-index:20;background:#2a1d12;border:1px solid #6f4e28;border-radius:10px;padding:6px;-webkit-box-shadow:0 8px 20px rgba(0,0,0,.6);box-shadow:0 8px 20px rgba(0,0,0,.6)}
+#smenu.open{display:block}
+#smenu div{padding:12px 18px;color:#f1e6cf;font-size:15px;border-radius:6px;white-space:nowrap}
+#smenu div.on{background:#f5a524;color:#2a1b0a;font-weight:bold}
 #toggle,#style{margin-left:6px;background:#3a2a18;color:#e6c88a;border:1px solid #2f1d0e;border-radius:14px;padding:6px 12px;font-size:11px;letter-spacing:2px;outline:none}
 #app.full{padding:8px;-webkit-justify-content:center;justify-content:center}
 #app.full #side{display:none}
@@ -140,6 +162,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 <div id="app">
   <div id="deck">
     <div id="brand"><span>MI MÚSICA</span><span><button id="style">ESTILO: CASETE</button><button id="toggle">OCULTAR LISTA</button></span></div>
+    <div id="smenu"></div>
     <div id="bezel">
       <div id="casewrap">
       <div id="cass">
@@ -168,6 +191,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
       <div id="jdiscwrap"><div id="jdisc"><div id="jlabel"></div></div></div>
       <div id="jcard"><div id="jt"></div><div id="jt2"></div></div>
     </div>
+    <div class="stg" id="sg_portatil"></div><div class="stg" id="sg_boombox"></div><div class="stg" id="sg_mini"></div><div class="stg" id="sg_discman"></div>
     <div id="seekrow">
       <input type="range" id="seek" min="0" max="1000" value="0">
       <div id="lcd"><span id="cur">0:00</span><span class="sep">/</span><span id="dur">0:00</span></div>
@@ -180,9 +204,9 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
         <button class="key" id="play"></button></div>
       <div class="kcol"><div class="klabel">SIGUIENTE</div>
         <button class="key" id="next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z" fill="currentColor"/></svg></button></div>
-      <div class="kcol"><div class="klabel">MEZCLA</div>
+      <div class="kcol kx"><div class="klabel">MEZCLA</div>
         <button class="key led" id="shuf"><svg viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.5 1 5 3l2 4c1.5 2 3 3 5 3H21M3 17h3.5c1.5 0 2.7-.6 3.7-1.7M14 8.2C15 7.4 16 7 17.5 7H21" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 14l4 3-4 3zM18 4l4 3-4 3z" fill="currentColor"/></svg></button></div>
-      <div class="kcol"><div class="klabel">REPETIR</div>
+      <div class="kcol kx"><div class="klabel">REPETIR</div>
         <button class="key led" id="rep"><svg viewBox="0 0 24 24"><path d="M4 12V9a3 3 0 0 1 3-3h10M20 12v3a3 3 0 0 1-3 3H7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 2l4 4-4 4zM9 14l-4 4 4 4z" fill="currentColor"/></svg></button></div>
     </div>
   </div>
@@ -274,6 +298,11 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     $('cass').className = p ? '' : 'playing';
     $('vstage').className = p ? '' : 'playing';
     $('jstage').className = p ? '' : 'playing';
+    var ss = document.querySelectorAll('.stg svg'), q;
+    for (q = 0; q < ss.length; q++) {
+      ss[q].setAttribute('class', p ? '' : 'playing');
+      try { if (p) ss[q].pauseAnimations(); else ss[q].unpauseAnimations(); } catch (e) {}
+    }
   }
   function position() { return useWA ? (waPlaying ? ctx.currentTime - waStartedAt : waOffset) : audio.currentTime; }
   function duration() { return useWA ? (waBuf ? waBuf.duration : 0) : audio.duration; }
@@ -440,27 +469,38 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 
   // ---- Ocultar / mostrar lista ----
   var fullMode = false, styleMode = 'casete';
+  var STYLES = [['casete', 'Casete'], ['portatil', 'Casetera portátil'], ['boombox', 'Radiograbadora'], ['mini', 'Minicomponente'], ['discman', 'Discman'], ['vinilo', 'Vinilo'], ['rocola', 'Rocola']];
+  var S4 = { portatil: 1, boombox: 1, mini: 1, discman: 1 };
+  function styleName(k) { var i; for (i = 0; i < STYLES.length; i++) if (STYLES[i][0] === k) return STYLES[i][1]; return 'Casete'; }
+  function buildMenu() {
+    var h = '', i;
+    for (i = 0; i < STYLES.length; i++) h += '<div data-s="' + STYLES[i][0] + '"' + (STYLES[i][0] === styleMode ? ' class="on"' : '') + '>' + STYLES[i][1] + '</div>';
+    $('smenu').innerHTML = h;
+  }
   function applyLook() {
     var c = [];
     if (fullMode) c.push('full');
-    if (styleMode === 'vinilo' || styleMode === 'rocola') c.push(styleMode);
+    if (styleMode !== 'casete') c.push(styleMode);
+    if (S4[styleMode]) c.push('s4');
     $('app').className = c.join(' ');
     $('toggle').textContent = fullMode ? 'MOSTRAR LISTA' : 'OCULTAR LISTA';
-    $('style').textContent = 'ESTILO: ' + styleMode.toUpperCase();
+    $('style').textContent = 'ESTILO: ' + styleName(styleMode).toUpperCase() + ' \u25BE';
+    buildMenu();
     try {
       localStorage.setItem('listaOculta', fullMode ? '1' : '0');
       localStorage.setItem('estilo', styleMode);
     } catch (e) {}
   }
   $('toggle').onclick = function () { fullMode = !fullMode; applyLook(); };
-  $('style').onclick = function () {
-    styleMode = (styleMode === 'casete') ? 'vinilo' : (styleMode === 'vinilo') ? 'rocola' : 'casete';
-    applyLook();
+  $('style').onclick = function () { $('smenu').className = ($('smenu').className === 'open') ? '' : 'open'; };
+  $('smenu').onclick = function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-s');
+    if (k) { styleMode = k; $('smenu').className = ''; applyLook(); }
   };
   try {
     fullMode = localStorage.getItem('listaOculta') === '1';
-    var saved = localStorage.getItem('estilo');
-    styleMode = (saved === 'vinilo' || saved === 'rocola') ? saved : 'casete';
+    var saved = localStorage.getItem('estilo'), si;
+    for (si = 0; si < STYLES.length; si++) if (STYLES[si][0] === saved) styleMode = saved;
   } catch (e) {}
   applyLook();
 
@@ -486,6 +526,198 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     if (MO) new MO(paintCover).observe($('np'), { childList: true, characterData: true, subtree: true });
     paintCover();
   })();
+
+  // ---- Estilos nuevos (SVG): casetera portátil, radiograbadora, minicomponente, discman ----
+  function sIcon(t, cx, cy, s, c) {
+    var h = s / 2, o = '';
+    if (t == 'play') o = '<polygon points="' + (cx - h * .7) + ',' + (cy - h) + ' ' + (cx + h) + ',' + cy + ' ' + (cx - h * .7) + ',' + (cy + h) + '" fill="' + c + '"/>';
+    if (t == 'pause') o = '<rect x="' + (cx - h * .8) + '" y="' + (cy - h) + '" width="' + (h * .55) + '" height="' + s + '" fill="' + c + '"/><rect x="' + (cx + h * .25) + '" y="' + (cy - h) + '" width="' + (h * .55) + '" height="' + s + '" fill="' + c + '"/>';
+    if (t == 'stop') o = '<rect x="' + (cx - h * .8) + '" y="' + (cy - h * .8) + '" width="' + (s * .8) + '" height="' + (s * .8) + '" fill="' + c + '"/>';
+    if (t == 'next') o = '<polygon points="' + (cx - h) + ',' + (cy - h) + ' ' + (cx + h * .5) + ',' + cy + ' ' + (cx - h) + ',' + (cy + h) + '" fill="' + c + '"/><rect x="' + (cx + h * .6) + '" y="' + (cy - h) + '" width="' + (h * .35) + '" height="' + s + '" fill="' + c + '"/>';
+    if (t == 'prev') o = '<polygon points="' + (cx + h) + ',' + (cy - h) + ' ' + (cx - h * .5) + ',' + cy + ' ' + (cx + h) + ',' + (cy + h) + '" fill="' + c + '"/><rect x="' + (cx - h * .95) + '" y="' + (cy - h) + '" width="' + (h * .35) + '" height="' + s + '" fill="' + c + '"/>';
+    if (t == 'rew') o = '<polygon points="' + cx + ',' + (cy - h) + ' ' + (cx - h) + ',' + cy + ' ' + cx + ',' + (cy + h) + '" fill="' + c + '"/><polygon points="' + (cx + h) + ',' + (cy - h) + ' ' + cx + ',' + cy + ' ' + (cx + h) + ',' + (cy + h) + '" fill="' + c + '"/>';
+    if (t == 'ff') o = '<polygon points="' + cx + ',' + (cy - h) + ' ' + (cx + h) + ',' + cy + ' ' + cx + ',' + (cy + h) + '" fill="' + c + '"/><polygon points="' + (cx - h) + ',' + (cy - h) + ' ' + cx + ',' + cy + ' ' + (cx - h) + ',' + (cy + h) + '" fill="' + c + '"/>';
+    return o;
+  }
+  function sReel(cx, cy, r, c, bg) {
+    var o = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + bg + '" stroke="' + c + '" stroke-width="' + (r * .18) + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .35) + '" fill="' + c + '"/>';
+    for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3; o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(a) * r * .8) + '" y2="' + (cy + Math.sin(a) * r * .8) + '" stroke="' + c + '" stroke-width="' + (r * .1) + '"/>'; }
+    return o + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .12) + '" fill="' + bg + '"/>';
+  }
+  function sSpin(inner, cx, cy, dur) {
+    return '<g>' + inner + '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="' + dur + 's" repeatCount="indefinite"/></g>';
+  }
+  function sRings(cx, cy, r, c, n) { var o = ''; for (var i = 1; i <= n; i++) o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * i / n) + '" fill="none" stroke="' + c + '" stroke-width="1.5"/>'; return o; }
+  function sKnob(cx, cy, r, g, c2, ang) {
+    var a = (ang || -40) * Math.PI / 180;
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c2 + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .86) + '" fill="url(#' + g + ')"/><line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.sin(a) * r * .8) + '" y2="' + (cy - Math.cos(a) * r * .8) + '" stroke="#111" stroke-width="' + Math.max(2, r * .1) + '" stroke-linecap="round"/>';
+  }
+  function sAct(name, inner) { return '<g class="svgact" data-act="' + name + '">' + inner + '</g>'; }
+  function sSwap(cx, cy, s, c) { return '<g class="pl">' + sIcon('play', cx, cy, s, c) + '</g><g class="pa">' + sIcon('pause', cx, cy, s, c) + '</g>'; }
+
+  var SVG_DEFS = '<defs>' +
+    '<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset=".5" stop-color="#b3b9c0"/><stop offset="1" stop-color="#8d949c"/></linearGradient>' +
+    '<linearGradient id="gkey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f66"/><stop offset="1" stop-color="#2c2f34"/></linearGradient>' +
+    '<radialGradient id="kn2" cx=".35" cy=".3"><stop offset="0" stop-color="#eee"/><stop offset="1" stop-color="#777"/></radialGradient>' +
+    '<radialGradient id="cone" cx=".4" cy=".35"><stop offset="0" stop-color="#4a4d55"/><stop offset="1" stop-color="#0c0d0f"/></radialGradient>' +
+    '<linearGradient id="cdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".3" stop-color="#b6d4ff"/><stop offset=".55" stop-color="#e9d5ff"/><stop offset=".8" stop-color="#ffe0b3"/><stop offset="1" stop-color="#d9dde2"/></linearGradient>' +
+    '<linearGradient id="blueb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe6ee"/><stop offset="1" stop-color="#8396ad"/></linearGradient>' +
+    '</defs>';
+
+  function svgPortatil() {
+    var o = '<rect x="30" y="50" width="500" height="340" rx="26" fill="url(#silver)" stroke="#6f757c" stroke-width="2"/>';
+    o += '<rect x="55" y="75" width="450" height="170" rx="12" fill="#1b1d20"/><rect x="65" y="85" width="430" height="150" rx="9" fill="#d7dde0"/>';
+    o += '<rect x="80" y="95" width="400" height="46" rx="5" fill="#fbf7e8"/><text class="ttl" data-max="34" x="92" y="116" font-family="Courier New,monospace" font-size="17" font-weight="bold" fill="#2c3a44"></text><text class="art" data-max="46" x="92" y="133" font-family="Courier New,monospace" font-size="12" fill="#5b6a73"></text>';
+    o += '<rect x="80" y="150" width="400" height="70" rx="30" fill="#2a2e33"/><rect x="160" y="178" width="240" height="14" fill="#5a3f2c"/>';
+    o += sSpin(sReel(140, 185, 24, '#e7ecee', '#2a2e33'), 140, 185, 2.4) + sSpin(sReel(420, 185, 24, '#e7ecee', '#2a2e33'), 420, 185, 2.4);
+    var ks = [['rew', 'REW'], ['play', 'PLAY'], ['stop', 'STOP'], ['ff', 'FF'], ['next', 'NEXT']], k, x, ic;
+    for (k = 0; k < 5; k++) {
+      x = 55 + k * 92;
+      ic = ks[k][0] === 'play' ? sSwap(x + 40, 313, 24, '#f1f3f5') : sIcon(ks[k][0], x + 40, 313, 24, '#f1f3f5');
+      o += sAct(ks[k][0], '<rect x="' + x + '" y="268" width="80" height="90" rx="8" fill="url(#gkey)" stroke="#1d2024" stroke-width="2"/><rect x="' + (x + 4) + '" y="272" width="72" height="8" rx="4" fill="#767c85"/>' + ic + '<text x="' + (x + 40) + '" y="347" text-anchor="middle" font-size="10" fill="#bfc4ca" letter-spacing="1">' + ks[k][1] + '</text>');
+    }
+    o += '<text x="480" y="262" text-anchor="end" font-size="10" fill="#4a5058" letter-spacing="2">STEREO</text>';
+    return o;
+  }
+
+  function svgBoombox() {
+    var o = '<path d="M130 100 V62 Q130 38 154 38 H406 Q430 38 430 62 V100" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round"/>';
+    o += '<rect x="20" y="95" width="520" height="295" rx="24" fill="#2f3237" stroke="#1a1c1f" stroke-width="3"/>';
+    var sp = [[120, 250], [440, 250]], i, j, k;
+    for (i = 0; i < 2; i++) o += '<circle cx="' + sp[i][0] + '" cy="' + sp[i][1] + '" r="92" fill="#121316" stroke="#4a4e56" stroke-width="3"/>' + sRings(sp[i][0], sp[i][1], 80, '#2c2f36', 5) + '<circle cx="' + sp[i][0] + '" cy="' + sp[i][1] + '" r="34" fill="url(#cone)"/><circle cx="' + sp[i][0] + '" cy="' + sp[i][1] + '" r="10" fill="#26282d"/>';
+    o += '<rect x="212" y="110" width="136" height="26" rx="4" fill="#0e2214"/><text class="ttl" data-max="14" x="280" y="129" text-anchor="middle" font-family="Courier New,monospace" font-size="15" font-weight="bold" fill="#68ff94"></text>';
+    o += '<rect x="212" y="144" width="136" height="68" rx="8" fill="#16181b" stroke="#555a63" stroke-width="2"/><rect x="222" y="152" width="116" height="52" rx="26" fill="#23262b"/>' + sSpin(sReel(248, 178, 15, '#e9edf0', '#23262b'), 248, 178, 2.4) + sSpin(sReel(312, 178, 15, '#e9edf0', '#23262b'), 312, 178, 2.4);
+    o += '<rect x="212" y="222" width="136" height="60" rx="6" fill="#0c0d0f"/>';
+    for (i = 0; i < 10; i++) for (j = 0; j < 9; j++) {
+      o += '<rect class="bs" data-c="' + i + '" data-j="' + j + '" x="' + (218 + i * 12.5) + '" y="' + (276 - j * 6) + '" width="9" height="4.5" opacity=".12" fill="' + (j < 4 ? '#3be26b' : (j < 6 ? '#f4d33a' : '#ff4747')) + '"/>';
+    }
+    var ks = ['rew', 'play', 'stop', 'ff', 'next'], x, ic;
+    for (k = 0; k < 5; k++) {
+      x = 210 + k * 28;
+      ic = ks[k] === 'play' ? sSwap(x + 13, 314, 12, '#eee') : sIcon(ks[k], x + 13, 314, 12, '#eee');
+      o += sAct(ks[k], '<rect x="' + x + '" y="292" width="26" height="44" rx="4" fill="url(#gkey)" stroke="#111" stroke-width="1.5"/>' + ic);
+    }
+    o += '<text x="280" y="372" text-anchor="middle" font-size="10" fill="#9aa0a8" letter-spacing="3">MI MÚSICA</text>';
+    return o;
+  }
+
+  function svgMini() {
+    var o = '<rect x="20" y="95" width="520" height="240" rx="8" fill="#17181a" stroke="#6f737a" stroke-width="3"/><rect x="26" y="101" width="508" height="6" fill="#8f949b"/>';
+    o += '<text x="40" y="126" font-size="11" fill="#9aa0a8" letter-spacing="3">MI MÚSICA</text><text x="520" y="126" text-anchor="end" font-size="10" fill="#6e747c" letter-spacing="2">COMPACT DISC · STEREO</text>';
+    o += '<rect x="40" y="140" width="150" height="46" rx="5" fill="#0a0a0b" stroke="#3a3d42" stroke-width="2"/><rect x="48" y="161" width="134" height="4" fill="#6c7078"/><text x="115" y="206" text-anchor="middle" font-size="9" fill="#7a7f87" letter-spacing="2">DISC</text>';
+    o += '<rect x="208" y="136" width="236" height="104" rx="6" fill="#06190c" stroke="#2d4a35" stroke-width="2"/>';
+    o += '<text class="ttl" data-max="14" x="222" y="170" font-family="Courier New,monospace" font-size="24" font-weight="bold" fill="#5cff8c"></text><text class="art" data-max="30" x="222" y="188" font-family="Courier New,monospace" font-size="11" fill="#3fbf63"></text><text class="tm" x="430" y="152" text-anchor="end" font-family="Courier New,monospace" font-size="12" fill="#5cff8c">0:00</text>';
+    var i;
+    for (i = 0; i < 16; i++) o += '<rect class="mb" x="' + (222 + i * 13) + '" y="229" width="9" height="3" fill="#37d964"/>';
+    o += sKnob(490, 185, 32, 'kn2', '#333', -60) + '<text x="490" y="236" text-anchor="middle" font-size="9" fill="#9aa0a8" letter-spacing="2">VOLUME</text>';
+    var ks = ['prev', 'playonly', 'pause', 'stop', 'next', 'rew', 'ff'], ic = ['prev', 'play', 'pause', 'stop', 'next', 'rew', 'ff'], x;
+    for (i = 0; i < 7; i++) {
+      x = 40 + i * 70;
+      o += sAct(ks[i], '<rect x="' + x + '" y="262" width="60" height="42" rx="5" fill="url(#gkey)" stroke="#0b0b0c" stroke-width="2"/>' + sIcon(ic[i], x + 30, 283, 14, '#ecf0f2'));
+    }
+    return o;
+  }
+
+  function svgDiscman() {
+    var o = '<rect x="85" y="38" width="390" height="350" rx="70" fill="url(#blueb)" stroke="#5d6e84" stroke-width="3"/>';
+    o += '<circle cx="280" cy="205" r="128" fill="#222a33"/><circle cx="280" cy="205" r="120" fill="#10151b" opacity=".6"/>';
+    var cd = '<circle cx="280" cy="205" r="112" fill="url(#cdg)"/>', i;
+    for (i = 1; i < 6; i++) cd += '<circle cx="280" cy="205" r="' + (112 - i * 13) + '" fill="none" stroke="#fff" stroke-width=".7" opacity=".5"/>';
+    cd += '<line x1="280" y1="105" x2="280" y2="135" stroke="#778" stroke-width="2"/>';
+    o += sSpin(cd, 280, 205, 4);
+    o += '<circle cx="280" cy="205" r="36" fill="#d8dde3" stroke="#aab" stroke-width="1"/><circle cx="280" cy="205" r="16" fill="#222a33"/>';
+    o += '<path d="M180 135 A120 120 0 0 1 330 100" fill="none" stroke="#fff" stroke-width="10" opacity=".28" stroke-linecap="round"/>';
+    o += '<rect x="205" y="52" width="150" height="26" rx="4" fill="#9fc79f" stroke="#4e6c4e" stroke-width="2"/><text class="ttl" data-max="17" x="280" y="70" text-anchor="middle" font-family="Courier New,monospace" font-size="14" font-weight="bold" fill="#1d3a1d"></text>';
+    var ks = ['prev', 'play', 'stop', 'next'], cx;
+    for (i = 0; i < 4; i++) {
+      cx = 190 + i * 60;
+      o += sAct(ks[i], '<circle cx="' + cx + '" cy="352" r="22" fill="url(#gkey)" stroke="#222" stroke-width="2"/>' + (ks[i] === 'play' ? sSwap(cx, 352, 12, '#eee') : sIcon(ks[i], cx, 352, 12, '#eee')));
+    }
+    o += '<rect x="470" y="150" width="8" height="100" rx="4" fill="#4a566a"/><rect x="466" y="168" width="16" height="22" rx="4" fill="#dfe6ee" stroke="#556"/>';
+    return o;
+  }
+
+  (function () {
+    var BG = '<rect width="560" height="420" rx="14" fill="#2a2420"/>';
+    var defsHost = document.createElement('div');
+    defsHost.innerHTML = '<svg width="0" height="0" style="position:absolute">' + SVG_DEFS + '</svg>';
+    document.body.appendChild(defsHost);
+    var map = { sg_portatil: svgPortatil, sg_boombox: svgBoombox, sg_mini: svgMini, sg_discman: svgDiscman }, id;
+    for (id in map) {
+      if (map.hasOwnProperty(id)) $(id).innerHTML = '<svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid meet">' + BG + map[id]() + '</svg>';
+    }
+  })();
+
+  function cut(s, n) { s = s || ''; return s.length > n ? s.substring(0, n - 1) + '…' : s; }
+  function setSvgText() {
+    var t = $('np').textContent, a = $('np2').textContent, els, i;
+    els = document.querySelectorAll('.stg .ttl');
+    for (i = 0; i < els.length; i++) els[i].textContent = cut(t, parseInt(els[i].getAttribute('data-max'), 10));
+    els = document.querySelectorAll('.stg .art');
+    for (i = 0; i < els.length; i++) els[i].textContent = cut(a, parseInt(els[i].getAttribute('data-max'), 10));
+  }
+  (function () {
+    var MO = window.MutationObserver || window.WebKitMutationObserver;
+    if (MO) { new MO(setSvgText).observe($('np'), { childList: true, characterData: true, subtree: true }); new MO(setSvgText).observe($('np2'), { childList: true, characterData: true, subtree: true }); }
+    setSvgText();
+  })();
+
+  // Ecualizador animado (radiograbadora y minicomponente) y contador de tiempo
+  var eqCols = [], eqMini = [];
+  (function () {
+    var bs = document.querySelectorAll('.bs'), i, c, mb = document.querySelectorAll('.mb');
+    for (i = 0; i < bs.length; i++) {
+      c = parseInt(bs[i].getAttribute('data-c'), 10);
+      if (!eqCols[c]) eqCols[c] = { v: 0, s: [] };
+      eqCols[c].s[parseInt(bs[i].getAttribute('data-j'), 10)] = bs[i];
+    }
+    for (i = 0; i < mb.length; i++) eqMini.push({ e: mb[i], v: 1 });
+  })();
+  function eqTick() {
+    var play = !isPaused(), i, j, t, c, h, tm;
+    for (i = 0; i < eqCols.length; i++) {
+      c = eqCols[i]; t = play ? (1 + Math.random() * 8) : 0; c.v += (t - c.v) * 0.55;
+      for (j = 0; j < c.s.length; j++) c.s[j].setAttribute('opacity', j < c.v ? 1 : 0.12);
+    }
+    for (i = 0; i < eqMini.length; i++) {
+      c = eqMini[i]; t = play ? (2 + Math.random() * 12) : 1; c.v += (t - c.v) * 0.55;
+      h = Math.max(3, c.v * 3); c.e.setAttribute('y', 232 - h); c.e.setAttribute('height', h);
+    }
+    tm = document.querySelectorAll('.tm');
+    for (i = 0; i < tm.length; i++) tm[i].textContent = fmt(position());
+  }
+  setInterval(eqTick, 150);
+
+  // Botones dibujados en los estilos SVG
+  function seekBy(s) {
+    var p = position() + s, d = duration() || 0;
+    if (p < 0) p = 0;
+    if (d && p > d - 0.5) p = d - 0.5;
+    if (useWA) waSeekTo(p); else audio.currentTime = p;
+  }
+  function doStop() {
+    if (useWA) { waPause(); waSeekTo(0); }
+    else { audio.pause(); try { audio.currentTime = 0; } catch (e) {} }
+  }
+  function doAct(a) {
+    if (a === 'play') $('play').onclick();
+    else if (a === 'playonly') { if (isPaused()) $('play').onclick(); }
+    else if (a === 'pause') { if (!isPaused()) $('play').onclick(); }
+    else if (a === 'next') $('next').onclick();
+    else if (a === 'prev') $('prev').onclick();
+    else if (a === 'rew') seekBy(-10);
+    else if (a === 'ff') seekBy(10);
+    else if (a === 'stop') doStop();
+  }
+  $('deck').addEventListener('click', function (e) {
+    var el = e.target, act = null;
+    while (el && el !== this) {
+      if (el.getAttribute && el.getAttribute('data-act')) { act = el.getAttribute('data-act'); break; }
+      el = el.parentNode;
+    }
+    if (act) doAct(act);
+  });
+  setPlayIcon();
 
   // ---- Cargar lista ----
   var xhr = new XMLHttpRequest();
