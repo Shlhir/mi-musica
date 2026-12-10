@@ -67,7 +67,33 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 #msg{padding:30px;text-align:center;color:#a8957a;line-height:1.5}
 
 /* Botón ocultar/mostrar lista */
-#toggle{background:#3a2a18;color:#e6c88a;border:1px solid #2f1d0e;border-radius:14px;padding:6px 12px;font-size:11px;letter-spacing:2px;outline:none}
+/* ---- Estilo vinilo ---- */
+#vstage{display:none;position:relative;width:100%;background:rgba(0,0,0,.28);border-radius:12px;overflow:hidden}
+#vstage:before{content:"";display:block;padding-top:62%}
+#app.vinilo #vstage{display:block}
+#app.vinilo #bezel{display:none}
+#cover{position:absolute;left:3%;top:50%;width:44%;margin-top:-22%;border-radius:6px;overflow:hidden;background:#555;-webkit-box-shadow:0 6px 16px rgba(0,0,0,.5);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+#cover:before{content:"";display:block;padding-top:100%}
+#discwrap{position:absolute;right:3%;top:50%;width:56%;margin-top:-28%}
+#discwrap:before{content:"";display:block;padding-top:100%}
+#disc,#sheen{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%}
+#disc{background:linear-gradient(100deg,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.12) 100%),repeating-radial-gradient(circle at 50% 50%,#0d0d10 0,#0d0d10 2px,#1b1b22 2px,#1b1b22 4px);-webkit-box-shadow:0 8px 20px rgba(0,0,0,.6);box-shadow:0 8px 20px rgba(0,0,0,.6);-webkit-animation:spin 4s linear infinite;animation:spin 4s linear infinite;-webkit-animation-play-state:paused;animation-play-state:paused}
+#vstage.playing #disc{-webkit-animation-play-state:running;animation-play-state:running}
+#sheen{background:linear-gradient(60deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 60%)}
+#dlabel{position:absolute;left:34%;top:34%;right:34%;bottom:34%;border-radius:50%;background:#f5a524}
+#dlabel:before{content:"";position:absolute;left:50%;top:8%;width:12%;height:12%;margin-left:-6%;border-radius:50%;background:#7a4a05}
+#dlabel:after{content:"";position:absolute;left:46%;top:46%;width:8%;height:8%;border-radius:50%;background:#15110d}
+#arm{position:absolute;right:3%;top:11.3%;width:40%;height:5px;margin-top:-2px;border-radius:3px;background:linear-gradient(#e4e4e4,#8c8c8c);-webkit-transform-origin:100% 50%;transform-origin:100% 50%;-webkit-transform:rotate(-86deg);transform:rotate(-86deg);-webkit-transition:-webkit-transform .9s ease;transition:transform .9s ease}
+#arm:before{content:"";position:absolute;left:-5px;top:-4px;width:17px;height:13px;border-radius:2px;background:#22222a}
+#arm:after{content:"";position:absolute;right:-10px;top:-9px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e0e0e0,#6e6e6e)}
+#vstage.playing #arm{-webkit-transform:rotate(-62deg);transform:rotate(-62deg)}
+#vinfo{display:none;text-align:center;margin-top:12px}
+#app.vinilo #vinfo{display:block}
+#vnp{font-size:20px;font-weight:bold;color:#f1e6cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vnp2{font-size:14px;color:#c9bff5;margin-top:3px;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.vinilo #deck{background:linear-gradient(160deg,#3b3560,#241f3d 70%);border-color:#171329}
+#app.vinilo #brand{color:#c9bff5}
+#toggle,#style{margin-left:6px;background:#3a2a18;color:#e6c88a;border:1px solid #2f1d0e;border-radius:14px;padding:6px 12px;font-size:11px;letter-spacing:2px;outline:none}
 #app.full{padding:8px;-webkit-justify-content:center;justify-content:center}
 #app.full #side{display:none}
 #app.full #deck{-webkit-flex:none;flex:none;width:100%;max-width:640px;margin:0}
@@ -86,7 +112,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 <body>
 <div id="app">
   <div id="deck">
-    <div id="brand"><span>MI MÚSICA</span><button id="toggle">OCULTAR LISTA</button></div>
+    <div id="brand"><span>MI MÚSICA</span><span><button id="style">ESTILO: CASETE</button><button id="toggle">OCULTAR LISTA</button></span></div>
     <div id="bezel">
       <div id="casewrap">
       <div id="cass">
@@ -104,6 +130,12 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
       </div>
       </div>
     </div>
+    <div id="vstage">
+      <div id="cover"><svg viewBox="0 0 100 100" style="position:absolute;top:0;left:0;width:100%;height:100%"><text id="cletter" x="50" y="68" font-size="56" font-family="Georgia,serif" font-weight="bold" text-anchor="middle" fill="rgba(255,255,255,.85)">&#9834;</text></svg></div>
+      <div id="discwrap"><div id="disc"><div id="dlabel"></div></div><div id="sheen"></div></div>
+      <div id="arm"></div>
+    </div>
+    <div id="vinfo"><div id="vnp"></div><div id="vnp2"></div></div>
     <div id="seekrow">
       <input type="range" id="seek" min="0" max="1000" value="0">
       <div id="lcd"><span id="cur">0:00</span><span class="sep">/</span><span id="dur">0:00</span></div>
@@ -208,6 +240,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     $('play').innerHTML = p ? PLAY_SVG : PAUSE_SVG;
     $('play').className = 'key' + (p ? '' : ' down');
     $('cass').className = p ? '' : 'playing';
+    $('vstage').className = p ? '' : 'playing';
   }
   function position() { return useWA ? (waPlaying ? ctx.currentTime - waStartedAt : waOffset) : audio.currentTime; }
   function duration() { return useWA ? (waBuf ? waBuf.duration : 0) : audio.duration; }
@@ -373,13 +406,47 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   setPlayIcon();
 
   // ---- Ocultar / mostrar lista ----
-  function setFull(f) {
-    $('app').className = f ? 'full' : '';
-    $('toggle').textContent = f ? 'MOSTRAR LISTA' : 'OCULTAR LISTA';
-    try { localStorage.setItem('listaOculta', f ? '1' : '0'); } catch (e) {}
+  var fullMode = false, styleMode = 'casete';
+  function applyLook() {
+    var c = [];
+    if (fullMode) c.push('full');
+    if (styleMode === 'vinilo') c.push('vinilo');
+    $('app').className = c.join(' ');
+    $('toggle').textContent = fullMode ? 'MOSTRAR LISTA' : 'OCULTAR LISTA';
+    $('style').textContent = styleMode === 'vinilo' ? 'ESTILO: VINILO' : 'ESTILO: CASETE';
+    try {
+      localStorage.setItem('listaOculta', fullMode ? '1' : '0');
+      localStorage.setItem('estilo', styleMode);
+    } catch (e) {}
   }
-  $('toggle').onclick = function () { setFull($('app').className !== 'full'); };
-  try { if (localStorage.getItem('listaOculta') === '1') setFull(true); } catch (e) {}
+  $('toggle').onclick = function () { fullMode = !fullMode; applyLook(); };
+  $('style').onclick = function () { styleMode = (styleMode === 'vinilo') ? 'casete' : 'vinilo'; applyLook(); };
+  try {
+    fullMode = localStorage.getItem('listaOculta') === '1';
+    styleMode = localStorage.getItem('estilo') === 'vinilo' ? 'vinilo' : 'casete';
+  } catch (e) {}
+  applyLook();
+
+  // Título/artista duplicados para el estilo vinilo y carátula generada
+  function paintCover() {
+    var t = $('np').textContent || '', h = 0, i;
+    for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360;
+    $('cover').style.background = 'linear-gradient(135deg,hsl(' + h + ',75%,62%),hsl(' + ((h + 60) % 360) + ',70%,42%))';
+    $('cletter').textContent = (idx < 0) ? '\u266A' : t.charAt(0).toUpperCase();
+  }
+  function mirror(src, dst) {
+    var f = function () { dst.textContent = src.textContent; };
+    var MO = window.MutationObserver || window.WebKitMutationObserver;
+    if (MO) new MO(f).observe(src, { childList: true, characterData: true, subtree: true });
+    f();
+  }
+  mirror($('np'), $('vnp'));
+  mirror($('np2'), $('vnp2'));
+  (function () {
+    var MO = window.MutationObserver || window.WebKitMutationObserver;
+    if (MO) new MO(paintCover).observe($('np'), { childList: true, characterData: true, subtree: true });
+    paintCover();
+  })();
 
   // ---- Cargar lista ----
   var xhr = new XMLHttpRequest();
