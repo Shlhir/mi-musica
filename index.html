@@ -19,12 +19,14 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 #bezel{background:#14100c;border-radius:10px;padding:10px}
 
 /* Casete */
-#cass{position:relative;width:100%;background:#2d6e78;border-radius:12px;padding:10px 10px 6px}
+#casewrap{position:relative;width:520px;max-width:100%;margin:0 auto}
+#casewrap:before{content:"";display:block;padding-top:64%}
+#cass{position:absolute;top:0;left:0;right:0;bottom:0;background:#2d6e78;border-radius:12px;padding:3% 3% 2%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 #label{background:#e6f4ee;border-radius:7px;padding:8px 12px 7px}
 #np{font-family:"Courier New",Courier,monospace;font-size:18px;font-weight:bold;color:#1d3b44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #np2{font-family:"Courier New",Courier,monospace;font-size:13px;color:#4f7a82;margin-top:2px;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stripe{height:5px;background:#f2a33a;margin-top:7px;border-radius:3px}
-#win{background:#14262b;border-radius:30px;margin-top:8px;height:66px;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;padding:0 16px}
+#win{background:#14262b;border-radius:30px;margin-top:8px;-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;padding:0 16px}
 #win .tape{-webkit-flex:1;flex:1;height:20px;margin:0 -6px;background:#3b2a20;border-radius:4px}
 .reel{display:block;-webkit-animation:spin 2.2s linear infinite;animation:spin 2.2s linear infinite;-webkit-animation-play-state:paused;animation-play-state:paused}
 #cass.playing .reel{-webkit-animation-play-state:running;animation-play-state:running}
@@ -66,28 +68,10 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 
 /* Botón ocultar/mostrar lista */
 #toggle{background:#3a2a18;color:#e6c88a;border:1px solid #2f1d0e;border-radius:14px;padding:6px 12px;font-size:11px;letter-spacing:2px;outline:none}
-#app.full{padding:8px}
+#app.full{padding:8px;-webkit-justify-content:center;justify-content:center}
 #app.full #side{display:none}
-#app.full #deck{-webkit-flex:1;flex:1;max-width:none;width:100%;height:100%;margin:0;-webkit-align-self:stretch;align-self:stretch;padding:2.5vmin;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-#app.full #brand{font-size:2.2vmin}
-#app.full #toggle{font-size:2.2vmin;padding:1.2vmin 2.4vmin}
-#app.full #bezel{-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;padding:1.6vmin}
-#app.full #cass{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:2vmin 2vmin 1.2vmin}
-#app.full #label{padding:1.6vmin 2.4vmin}
-#app.full #np{font-size:4.6vmin}
-#app.full #np2{font-size:3vmin;min-height:3.6vmin}
-#app.full .stripe{height:1vmin;margin-top:1.4vmin}
-#app.full #win{-webkit-flex:1;flex:1;height:auto;min-height:14vmin;margin-top:1.8vmin;padding:0 3vmin;border-radius:12vmin}
-#app.full .reel{width:15vmin;height:15vmin}
-#app.full #cbase{height:2.2vmin;margin-top:1.8vmin}
-#app.full #seekrow{margin-top:2vmin}
-#app.full #seek{height:6vmin}
-#app.full #lcd{font-size:3.6vmin;padding:1.2vmin 2vmin}
-#app.full #grille{height:4vmin;margin-top:2vmin}
-#app.full #keys{margin-top:2vmin}
-#app.full .klabel{font-size:2vmin;margin-bottom:1vmin}
-#app.full .key{height:15vmin}
-#app.full .key svg{width:6vmin;height:6vmin}
+#app.full #deck{-webkit-flex:none;flex:none;width:100%;max-width:640px;margin:0}
+#app.full .key{height:84px}
 
 /* Pantallas angostas: lista debajo */
 @media (max-width:700px){
@@ -104,6 +88,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   <div id="deck">
     <div id="brand"><span>MI MÚSICA</span><button id="toggle">OCULTAR LISTA</button></div>
     <div id="bezel">
+      <div id="casewrap">
       <div id="cass">
         <div id="label">
           <div id="np">Elige una canción</div>
@@ -116,6 +101,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
           <svg class="reel" viewBox="0 0 60 60" width="52" height="52"><circle cx="30" cy="30" r="23" fill="none" stroke="#e6f4ee" stroke-width="6"/><circle cx="30" cy="30" r="9" fill="#e6f4ee"/><g stroke="#e6f4ee" stroke-width="4"><line x1="30" y1="30" x2="30" y2="10"/><line x1="30" y1="30" x2="30" y2="10" transform="rotate(120 30 30)"/><line x1="30" y1="30" x2="30" y2="10" transform="rotate(240 30 30)"/></g></svg>
         </div>
         <div id="cbase"></div>
+      </div>
       </div>
     </div>
     <div id="seekrow">
