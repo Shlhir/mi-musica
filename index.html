@@ -9,7 +9,7 @@
 <style>
 *{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-apple-system,Helvetica,Arial,sans-serif}
-#app{display:-webkit-flex;display:flex;height:100%;max-width:1100px;margin:0 auto;padding:14px}
+#app{display:-webkit-flex;display:flex;height:100%;padding:10px}
 
 /* ---------- Pletina ---------- */
 #deck{-webkit-flex:0 0 46%;flex:0 0 46%;max-width:480px;-webkit-align-self:center;align-self:center;margin-right:14px;padding:16px;border-radius:18px;border:2px solid #2f1d0e;
@@ -66,25 +66,35 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 
 /* Botón ocultar/mostrar lista */
 #toggle{background:#3a2a18;color:#e6c88a;border:1px solid #2f1d0e;border-radius:14px;padding:6px 12px;font-size:11px;letter-spacing:2px;outline:none}
-#app.full{-webkit-justify-content:center;justify-content:center}
+#app.full{padding:8px}
 #app.full #side{display:none}
-#app.full #deck{-webkit-flex:1;flex:1;max-width:760px;margin-right:0;padding:22px}
-#app.full .key{height:96px}
-#app.full .key svg{width:34px;height:34px}
-#app.full .klabel{font-size:12px}
-#app.full #np{font-size:25px}
-#app.full #np2{font-size:16px}
-#app.full #win{height:96px}
-#app.full .reel{width:72px;height:72px}
-#app.full #lcd{font-size:19px}
+#app.full #deck{-webkit-flex:1;flex:1;max-width:none;width:100%;height:100%;margin:0;-webkit-align-self:stretch;align-self:stretch;padding:2.5vmin;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#app.full #brand{font-size:2.2vmin}
+#app.full #toggle{font-size:2.2vmin;padding:1.2vmin 2.4vmin}
+#app.full #bezel{-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;padding:1.6vmin}
+#app.full #cass{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:2vmin 2vmin 1.2vmin}
+#app.full #label{padding:1.6vmin 2.4vmin}
+#app.full #np{font-size:4.6vmin}
+#app.full #np2{font-size:3vmin;min-height:3.6vmin}
+#app.full .stripe{height:1vmin;margin-top:1.4vmin}
+#app.full #win{-webkit-flex:1;flex:1;height:auto;min-height:14vmin;margin-top:1.8vmin;padding:0 3vmin;border-radius:12vmin}
+#app.full .reel{width:15vmin;height:15vmin}
+#app.full #cbase{height:2.2vmin;margin-top:1.8vmin}
+#app.full #seekrow{margin-top:2vmin}
+#app.full #seek{height:6vmin}
+#app.full #lcd{font-size:3.6vmin;padding:1.2vmin 2vmin}
+#app.full #grille{height:4vmin;margin-top:2vmin}
+#app.full #keys{margin-top:2vmin}
+#app.full .klabel{font-size:2vmin;margin-bottom:1vmin}
+#app.full .key{height:15vmin}
+#app.full .key svg{width:6vmin;height:6vmin}
 
 /* Pantallas angostas: lista debajo */
 @media (max-width:700px){
   #app{-webkit-flex-direction:column;flex-direction:column;padding:8px}
   #deck{-webkit-flex:none;flex:none;max-width:none;width:100%;margin:0 0 10px 0;-webkit-align-self:stretch;align-self:stretch;padding:12px}
   #side{min-height:180px}
-  #app.full #deck{-webkit-flex:none;flex:none;padding:14px}
-  #app.full .key{height:70px}
+  #app.full #deck{-webkit-flex:none;flex:none}
   .key{height:60px}
 }
 </style>
