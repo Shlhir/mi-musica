@@ -93,6 +93,33 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 #vnp2{font-size:14px;color:#c9bff5;margin-top:3px;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app.vinilo #deck{background:linear-gradient(160deg,#3b3560,#241f3d 70%);border-color:#171329}
 #app.vinilo #brand{color:#c9bff5}
+/* ---- Estilo rocola ---- */
+#jstage{display:none;position:relative;width:100%;border-radius:46% 46% 10px 10px / 34% 34% 10px 10px;background:radial-gradient(circle at 50% 38%,#3a2310,#0d0805 72%);border:5px solid #d9b36a;overflow:hidden;-webkit-box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 0 2px #7a5a22;box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 0 2px #7a5a22}
+#jstage:before{content:"";display:block;padding-top:74%}
+#app.rocola #jstage{display:block}
+#app.rocola #bezel{display:none}
+.jtube{position:absolute;top:16%;bottom:6%;width:5%;border-radius:10px;background:linear-gradient(180deg,#ff3d6e,#ffb02e,#3dd6ff,#ff3d6e,#ffb02e);background-size:100% 300%;opacity:.5;-webkit-animation:glide 3s linear infinite;animation:glide 3s linear infinite;-webkit-animation-play-state:paused;animation-play-state:paused}
+.jtube.l{left:5%}
+.jtube.r{right:5%}
+#jstage.playing .jtube{opacity:1;-webkit-animation-play-state:running;animation-play-state:running;-webkit-box-shadow:0 0 14px rgba(255,176,46,.8);box-shadow:0 0 14px rgba(255,176,46,.8)}
+@-webkit-keyframes glide{from{background-position:0 0}to{background-position:0 300%}}
+@keyframes glide{from{background-position:0 0}to{background-position:0 300%}}
+#jdiscwrap{position:absolute;left:50%;top:13%;width:46%;margin-left:-23%;border-radius:50%;-webkit-box-shadow:0 0 40px rgba(255,176,46,.35);box-shadow:0 0 40px rgba(255,176,46,.35)}
+#jdiscwrap:before{content:"";display:block;padding-top:100%}
+#jdisc{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;background:linear-gradient(100deg,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.12) 100%),repeating-radial-gradient(circle at 50% 50%,#0d0d10 0,#0d0d10 2px,#1b1b22 2px,#1b1b22 4px);-webkit-animation:spin 3s linear infinite;animation:spin 3s linear infinite;-webkit-animation-play-state:paused;animation-play-state:paused}
+#jstage.playing #jdisc{-webkit-animation-play-state:running;animation-play-state:running}
+#jlabel{position:absolute;left:32%;top:32%;right:32%;bottom:32%;border-radius:50%;background:#e0364b}
+#jlabel:before{content:"";position:absolute;left:50%;top:9%;width:12%;height:12%;margin-left:-6%;border-radius:50%;background:#7a1020}
+#jlabel:after{content:"";position:absolute;left:46%;top:46%;width:8%;height:8%;border-radius:50%;background:#15110d}
+#jcard{position:absolute;left:16%;right:16%;bottom:7%;background:#f3e8c8;border:2px solid #b8923f;border-radius:4px;padding:5px 8px;text-align:center}
+#jt{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:17px;color:#7a1f1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#jt2{font-family:Georgia,"Times New Roman",serif;font-size:12px;color:#7a5a22;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.rocola #deck{background:linear-gradient(160deg,#8a2222,#4d1014 70%);border-color:#d9b36a;border-radius:70px 70px 18px 18px / 60px 60px 18px 18px;padding:30px 20px 16px}
+#app.rocola #brand{color:#ffd98a}
+#app.rocola #grille{background:repeating-linear-gradient(90deg,#1b1209 0,#1b1209 3px,#8a6a2c 3px,#8a6a2c 5px)}
+#app.rocola .klabel{color:#ffd98a}
+#app.rocola .key{background:linear-gradient(#fafafa,#b9b9b9);border-color:#8a8a8a;border-bottom-color:#6f6f6f;color:#333;border-radius:14px 14px 6px 6px}
+#app.rocola .key.down{background:linear-gradient(#b0b0b0,#8f8f8f)}
 #toggle,#style{margin-left:6px;background:#3a2a18;color:#e6c88a;border:1px solid #2f1d0e;border-radius:14px;padding:6px 12px;font-size:11px;letter-spacing:2px;outline:none}
 #app.full{padding:8px;-webkit-justify-content:center;justify-content:center}
 #app.full #side{display:none}
@@ -136,6 +163,11 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
       <div id="arm"></div>
     </div>
     <div id="vinfo"><div id="vnp"></div><div id="vnp2"></div></div>
+    <div id="jstage">
+      <div class="jtube l"></div><div class="jtube r"></div>
+      <div id="jdiscwrap"><div id="jdisc"><div id="jlabel"></div></div></div>
+      <div id="jcard"><div id="jt"></div><div id="jt2"></div></div>
+    </div>
     <div id="seekrow">
       <input type="range" id="seek" min="0" max="1000" value="0">
       <div id="lcd"><span id="cur">0:00</span><span class="sep">/</span><span id="dur">0:00</span></div>
@@ -241,6 +273,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     $('play').className = 'key' + (p ? '' : ' down');
     $('cass').className = p ? '' : 'playing';
     $('vstage').className = p ? '' : 'playing';
+    $('jstage').className = p ? '' : 'playing';
   }
   function position() { return useWA ? (waPlaying ? ctx.currentTime - waStartedAt : waOffset) : audio.currentTime; }
   function duration() { return useWA ? (waBuf ? waBuf.duration : 0) : audio.duration; }
@@ -410,20 +443,24 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   function applyLook() {
     var c = [];
     if (fullMode) c.push('full');
-    if (styleMode === 'vinilo') c.push('vinilo');
+    if (styleMode === 'vinilo' || styleMode === 'rocola') c.push(styleMode);
     $('app').className = c.join(' ');
     $('toggle').textContent = fullMode ? 'MOSTRAR LISTA' : 'OCULTAR LISTA';
-    $('style').textContent = styleMode === 'vinilo' ? 'ESTILO: VINILO' : 'ESTILO: CASETE';
+    $('style').textContent = 'ESTILO: ' + styleMode.toUpperCase();
     try {
       localStorage.setItem('listaOculta', fullMode ? '1' : '0');
       localStorage.setItem('estilo', styleMode);
     } catch (e) {}
   }
   $('toggle').onclick = function () { fullMode = !fullMode; applyLook(); };
-  $('style').onclick = function () { styleMode = (styleMode === 'vinilo') ? 'casete' : 'vinilo'; applyLook(); };
+  $('style').onclick = function () {
+    styleMode = (styleMode === 'casete') ? 'vinilo' : (styleMode === 'vinilo') ? 'rocola' : 'casete';
+    applyLook();
+  };
   try {
     fullMode = localStorage.getItem('listaOculta') === '1';
-    styleMode = localStorage.getItem('estilo') === 'vinilo' ? 'vinilo' : 'casete';
+    var saved = localStorage.getItem('estilo');
+    styleMode = (saved === 'vinilo' || saved === 'rocola') ? saved : 'casete';
   } catch (e) {}
   applyLook();
 
@@ -442,6 +479,8 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   }
   mirror($('np'), $('vnp'));
   mirror($('np2'), $('vnp2'));
+  mirror($('np'), $('jt'));
+  mirror($('np2'), $('jt2'));
   (function () {
     var MO = window.MutationObserver || window.WebKitMutationObserver;
     if (MO) new MO(paintCover).observe($('np'), { childList: true, characterData: true, subtree: true });
