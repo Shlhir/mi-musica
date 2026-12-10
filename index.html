@@ -64,11 +64,27 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 .song.cur{background:#3a2a18;color:#f5a524}
 #msg{padding:30px;text-align:center;color:#a8957a;line-height:1.5}
 
+/* Botón ocultar/mostrar lista */
+#toggle{background:#3a2a18;color:#e6c88a;border:1px solid #2f1d0e;border-radius:14px;padding:6px 12px;font-size:11px;letter-spacing:2px;outline:none}
+#app.full{-webkit-justify-content:center;justify-content:center}
+#app.full #side{display:none}
+#app.full #deck{-webkit-flex:1;flex:1;max-width:760px;margin-right:0;padding:22px}
+#app.full .key{height:96px}
+#app.full .key svg{width:34px;height:34px}
+#app.full .klabel{font-size:12px}
+#app.full #np{font-size:25px}
+#app.full #np2{font-size:16px}
+#app.full #win{height:96px}
+#app.full .reel{width:72px;height:72px}
+#app.full #lcd{font-size:19px}
+
 /* Pantallas angostas: lista debajo */
 @media (max-width:700px){
   #app{-webkit-flex-direction:column;flex-direction:column;padding:8px}
   #deck{-webkit-flex:none;flex:none;max-width:none;width:100%;margin:0 0 10px 0;-webkit-align-self:stretch;align-self:stretch;padding:12px}
   #side{min-height:180px}
+  #app.full #deck{-webkit-flex:none;flex:none;padding:14px}
+  #app.full .key{height:70px}
   .key{height:60px}
 }
 </style>
@@ -76,7 +92,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 <body>
 <div id="app">
   <div id="deck">
-    <div id="brand"><span>MI MÚSICA</span><span>STEREO</span></div>
+    <div id="brand"><span>MI MÚSICA</span><button id="toggle">OCULTAR LISTA</button></div>
     <div id="bezel">
       <div id="cass">
         <div id="label">
@@ -359,6 +375,15 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   seek.addEventListener('change', endSeek);
 
   setPlayIcon();
+
+  // ---- Ocultar / mostrar lista ----
+  function setFull(f) {
+    $('app').className = f ? 'full' : '';
+    $('toggle').textContent = f ? 'MOSTRAR LISTA' : 'OCULTAR LISTA';
+    try { localStorage.setItem('listaOculta', f ? '1' : '0'); } catch (e) {}
+  }
+  $('toggle').onclick = function () { setFull($('app').className !== 'full'); };
+  try { if (localStorage.getItem('listaOculta') === '1') setFull(true); } catch (e) {}
 
   // ---- Cargar lista ----
   var xhr = new XMLHttpRequest();
