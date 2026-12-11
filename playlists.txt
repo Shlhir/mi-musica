@@ -3,21 +3,6 @@
 # Una cancion puede estar en varias playlists.
 # Las lineas que empiezan con # se ignoran.
 
-[bob dylan]
-Prueba.m4a
-It_Ain't_Me_Babe.m4a
-Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a
-01 - Time to Pretend.mp3
-02 - Weekend Wars.mp3
-03 - The Youth.mp3
-04 - Electric Feel.mp3
-05 - Kids.mp3
-06 - 4th Dimensional Transition.mp3
-07 - Pieces of What.mp3
-08 - Of Moons, Birds & Monsters.mp3
-09 - The Handshake.mp3
-10 - Future Reflections.mp3
-
 [Oracular Spectacular]
 01 - Time to Pretend.mp3
 02 - Weekend Wars.mp3
@@ -31,20 +16,6 @@ Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a
 10 - Future Reflections.mp3
 
 # Canciones disponibles (copialas debajo de una playlist, sin el #):
-# Green,_Green_(feat._Barry_Mcguire).m4a
-# I'll_See_Your_Light.m4a
-# If_I_Had_a_Hammer_(Live_at_PJ's_1963).m4a
-# It_Ain't_Me_Babe.m4a
-# Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a
-# Prueba.m4a
-# Prueba1.mp3
-# Silver_Threads_and_Golden_Needles.m4a
-# The Little Bird.m4a
-# The_Jerry_Lewis_Singers_Yesterday_And_Other_Folk_Rock_Hits.m4a
-# Walk_Right_In.m4a
-# We'll_Sing_in_the_Sunshine.m4a
-# Yesterday_(Remastered_2009).m4a
-# You_Were_On_My_Mind.m4a
 # 01 - Time to Pretend.mp3
 # 02 - Weekend Wars.mp3
 # 03 - The Youth.mp3
@@ -55,3 +26,15 @@ Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a
 # 08 - Of Moons, Birds & Monsters.mp3
 # 09 - The Handshake.mp3
 # 10 - Future Reflections.mp3
+# Blowin_in_the_Wind.m4a
+# Green,_Green_(feat._Barry_Mcguire).m4a
+# I'll_See_Your_Light.m4a
+# If_I_Had_a_Hammer_(Live_at_PJ's_1963).m4a
+# It_Ain't_Me_Babe.m4a
+# Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a
+# Silver_Threads_and_Golden_Needles.m4a
+# The_Little_Bird.m4a
+# Walk_Right_In.m4a
+# We'll_Sing_in_the_Sunshine.m4a
+# Yesterday_(Remastered_2009).m4a
+# You_Were_On_My_Mind.m4a

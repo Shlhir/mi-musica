@@ -3,70 +3,90 @@
     "title": "Time to Pretend",
     "artist": "01",
     "file": "01 - Time to Pretend.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "Weekend Wars",
     "artist": "02",
     "file": "02 - Weekend Wars.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "The Youth",
     "artist": "03",
     "file": "03 - The Youth.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "Electric Feel",
     "artist": "04",
     "file": "04 - Electric Feel.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "Kids",
     "artist": "05",
     "file": "05 - Kids.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "4th Dimensional Transition",
     "artist": "06",
     "file": "06 - 4th Dimensional Transition.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "Pieces of What",
     "artist": "07",
     "file": "07 - Pieces of What.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "Of Moons, Birds & Monsters",
     "artist": "08",
     "file": "08 - Of Moons, Birds & Monsters.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "The Handshake",
     "artist": "09",
     "file": "09 - The Handshake.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
     "title": "Future Reflections",
     "artist": "10",
     "file": "10 - Future Reflections.mp3",
-    "playlists": [],
+    "playlists": [
+      "Oracular Spectacular"
+    ],
     "cover": ""
   },
   {
@@ -101,18 +121,14 @@
     "title": "It_Ain't_Me_Babe",
     "artist": "",
     "file": "It_Ain't_Me_Babe.m4a",
-    "playlists": [
-      "bob dylan"
-    ],
+    "playlists": [],
     "cover": "portadas/It_Ain't_Me_Babe.jpg"
   },
   {
     "title": "Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete)",
     "artist": "",
     "file": "Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a",
-    "playlists": [
-      "bob dylan"
-    ],
+    "playlists": [],
     "cover": "portadas/Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).jpg"
   },
   {
