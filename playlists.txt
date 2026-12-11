@@ -15,26 +15,64 @@
 09 - The Handshake.mp3
 10 - Future Reflections.mp3
 
+[Chipocludo Mix Vol. 1]
+01 - María.mp3
+02 - Ahora Te Puedes Marchar.mp3
+03 - A un minuto de ti.mp3
+04 - Loco (Tu Forma De Ser).mp3
+05 - Sabor a Mí.mp3
+06 - En La Ciudad De La Furia (Remasterizado 2007).mp3
+07 - Te quiero.mp3
+08 - Oye Mi Amor (2019 Remasterizado).mp3
+09 - Con la Misma Piedra.mp3
+10 - El Noa Noa.mp3
+11 - Persiana Americana.mp3
+
+[Chipocludo Mix Vol. 2]
+01 - Veinte Millas.mp3
+02 - Tren Al Sur.mp3
+03 - No Dejes Que....mp3
+04 - Afuera.mp3
+05 - Pedro Navaja.mp3
+06 - Louis.mp3
+07 - Guajira guantanamera.mp3
+08 - Quiero Perderme Contigo.mp3
+09 - Disco Samba.mp3
+10 - Quién Fuera.mp3
+11 - Cuando Seas Grande.mp3
+12 - Escuela de Calor.mp3
+
 # Canciones disponibles (copialas debajo de una playlist, sin el #):
+# 01 - María.mp3
 # 01 - Time to Pretend.mp3
+# 01 - Veinte Millas.mp3
+# 02 - Ahora Te Puedes Marchar.mp3
+# 02 - Tren Al Sur.mp3
 # 02 - Weekend Wars.mp3
+# 03 - A un minuto de ti.mp3
+# 03 - No Dejes Que....mp3
 # 03 - The Youth.mp3
+# 04 - Afuera.mp3
 # 04 - Electric Feel.mp3
+# 04 - Loco (Tu Forma De Ser).mp3
 # 05 - Kids.mp3
+# 05 - Pedro Navaja.mp3
+# 05 - Sabor a Mí.mp3
 # 06 - 4th Dimensional Transition.mp3
+# 06 - En La Ciudad De La Furia (Remasterizado 2007).mp3
+# 06 - Louis.mp3
+# 07 - Guajira guantanamera.mp3
 # 07 - Pieces of What.mp3
+# 07 - Te quiero.mp3
 # 08 - Of Moons, Birds & Monsters.mp3
+# 08 - Oye Mi Amor (2019 Remasterizado).mp3
+# 08 - Quiero Perderme Contigo.mp3
+# 09 - Con la Misma Piedra.mp3
+# 09 - Disco Samba.mp3
 # 09 - The Handshake.mp3
+# 10 - El Noa Noa.mp3
 # 10 - Future Reflections.mp3
-# Blowin_in_the_Wind.m4a
-# Green,_Green_(feat._Barry_Mcguire).m4a
-# I'll_See_Your_Light.m4a
-# If_I_Had_a_Hammer_(Live_at_PJ's_1963).m4a
-# It_Ain't_Me_Babe.m4a
-# Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a
-# Silver_Threads_and_Golden_Needles.m4a
-# The_Little_Bird.m4a
-# Walk_Right_In.m4a
-# We'll_Sing_in_the_Sunshine.m4a
-# Yesterday_(Remastered_2009).m4a
-# You_Were_On_My_Mind.m4a
+# 10 - Quién Fuera.mp3
+# 11 - Cuando Seas Grande.mp3
+# 11 - Persiana Americana.mp3
+# 12 - Escuela de Calor.mp3

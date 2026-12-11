@@ -1,5 +1,14 @@
 [
   {
+    "title": "María",
+    "artist": "01",
+    "file": "01 - María.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
+  },
+  {
     "title": "Time to Pretend",
     "artist": "01",
     "file": "01 - Time to Pretend.mp3",
@@ -7,6 +16,33 @@
       "Oracular Spectacular"
     ],
     "cover": "portadas/01 - Time to Pretend.jpg"
+  },
+  {
+    "title": "Veinte Millas",
+    "artist": "01",
+    "file": "01 - Veinte Millas.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "Ahora Te Puedes Marchar",
+    "artist": "02",
+    "file": "02 - Ahora Te Puedes Marchar.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "Tren Al Sur",
+    "artist": "02",
+    "file": "02 - Tren Al Sur.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
   },
   {
     "title": "Weekend Wars",
@@ -18,6 +54,24 @@
     "cover": "portadas/02 - Weekend Wars.jpg"
   },
   {
+    "title": "A un minuto de ti",
+    "artist": "03",
+    "file": "03 - A un minuto de ti.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "No Dejes Que...",
+    "artist": "03",
+    "file": "03 - No Dejes Que....mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
+  },
+  {
     "title": "The Youth",
     "artist": "03",
     "file": "03 - The Youth.mp3",
@@ -25,6 +79,15 @@
       "Oracular Spectacular"
     ],
     "cover": "portadas/03 - The Youth.jpg"
+  },
+  {
+    "title": "Afuera",
+    "artist": "04",
+    "file": "04 - Afuera.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
   },
   {
     "title": "Electric Feel",
@@ -36,6 +99,15 @@
     "cover": "portadas/04 - Electric Feel.jpg"
   },
   {
+    "title": "Loco (Tu Forma De Ser)",
+    "artist": "04",
+    "file": "04 - Loco (Tu Forma De Ser).mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
+  },
+  {
     "title": "Kids",
     "artist": "05",
     "file": "05 - Kids.mp3",
@@ -43,6 +115,24 @@
       "Oracular Spectacular"
     ],
     "cover": "portadas/05 - Kids.jpg"
+  },
+  {
+    "title": "Pedro Navaja",
+    "artist": "05",
+    "file": "05 - Pedro Navaja.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "Sabor a Mí",
+    "artist": "05",
+    "file": "05 - Sabor a Mí.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
   },
   {
     "title": "4th Dimensional Transition",
@@ -54,6 +144,33 @@
     "cover": "portadas/06 - 4th Dimensional Transition.jpg"
   },
   {
+    "title": "En La Ciudad De La Furia (Remasterizado 2007)",
+    "artist": "06",
+    "file": "06 - En La Ciudad De La Furia (Remasterizado 2007).mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "Louis",
+    "artist": "06",
+    "file": "06 - Louis.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "Guajira guantanamera",
+    "artist": "07",
+    "file": "07 - Guajira guantanamera.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
+  },
+  {
     "title": "Pieces of What",
     "artist": "07",
     "file": "07 - Pieces of What.mp3",
@@ -61,6 +178,15 @@
       "Oracular Spectacular"
     ],
     "cover": "portadas/07 - Pieces of What.jpg"
+  },
+  {
+    "title": "Te quiero",
+    "artist": "07",
+    "file": "07 - Te quiero.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
   },
   {
     "title": "Of Moons, Birds & Monsters",
@@ -72,6 +198,42 @@
     "cover": "portadas/08 - Of Moons, Birds & Monsters.jpg"
   },
   {
+    "title": "Oye Mi Amor (2019 Remasterizado)",
+    "artist": "08",
+    "file": "08 - Oye Mi Amor (2019 Remasterizado).mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "Quiero Perderme Contigo",
+    "artist": "08",
+    "file": "08 - Quiero Perderme Contigo.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "Con la Misma Piedra",
+    "artist": "09",
+    "file": "09 - Con la Misma Piedra.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
+  },
+  {
+    "title": "Disco Samba",
+    "artist": "09",
+    "file": "09 - Disco Samba.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
+  },
+  {
     "title": "The Handshake",
     "artist": "09",
     "file": "09 - The Handshake.mp3",
@@ -79,6 +241,15 @@
       "Oracular Spectacular"
     ],
     "cover": "portadas/09 - The Handshake.jpg"
+  },
+  {
+    "title": "El Noa Noa",
+    "artist": "10",
+    "file": "10 - El Noa Noa.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
   },
   {
     "title": "Future Reflections",
@@ -90,87 +261,39 @@
     "cover": "portadas/10 - Future Reflections.jpg"
   },
   {
-    "title": "Blowin_in_the_Wind",
-    "artist": "",
-    "file": "Blowin_in_the_Wind.m4a",
-    "playlists": [],
-    "cover": "portadas/Blowin_in_the_Wind.jpg"
+    "title": "Quién Fuera",
+    "artist": "10",
+    "file": "10 - Quién Fuera.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
   },
   {
-    "title": "Green,_Green_(feat._Barry_Mcguire)",
-    "artist": "",
-    "file": "Green,_Green_(feat._Barry_Mcguire).m4a",
-    "playlists": [],
-    "cover": "portadas/Green,_Green_(feat._Barry_Mcguire).jpg"
+    "title": "Cuando Seas Grande",
+    "artist": "11",
+    "file": "11 - Cuando Seas Grande.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
   },
   {
-    "title": "I'll_See_Your_Light",
-    "artist": "",
-    "file": "I'll_See_Your_Light.m4a",
-    "playlists": [],
-    "cover": "portadas/I'll_See_Your_Light.jpg"
+    "title": "Persiana Americana",
+    "artist": "11",
+    "file": "11 - Persiana Americana.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 1"
+    ],
+    "cover": ""
   },
   {
-    "title": "If_I_Had_a_Hammer_(Live_at_PJ's_1963)",
-    "artist": "",
-    "file": "If_I_Had_a_Hammer_(Live_at_PJ's_1963).m4a",
-    "playlists": [],
-    "cover": "portadas/If_I_Had_a_Hammer_(Live_at_PJ's_1963).jpg"
-  },
-  {
-    "title": "It_Ain't_Me_Babe",
-    "artist": "",
-    "file": "It_Ain't_Me_Babe.m4a",
-    "playlists": [],
-    "cover": "portadas/It_Ain't_Me_Babe.jpg"
-  },
-  {
-    "title": "Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete)",
-    "artist": "",
-    "file": "Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a",
-    "playlists": [],
-    "cover": "portadas/Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).jpg"
-  },
-  {
-    "title": "Silver_Threads_and_Golden_Needles",
-    "artist": "",
-    "file": "Silver_Threads_and_Golden_Needles.m4a",
-    "playlists": [],
-    "cover": "portadas/Silver_Threads_and_Golden_Needles.jpg"
-  },
-  {
-    "title": "The_Little_Bird",
-    "artist": "",
-    "file": "The_Little_Bird.m4a",
-    "playlists": [],
-    "cover": "portadas/The_Little_Bird.jpg"
-  },
-  {
-    "title": "Walk_Right_In",
-    "artist": "",
-    "file": "Walk_Right_In.m4a",
-    "playlists": [],
-    "cover": "portadas/Walk_Right_In.jpg"
-  },
-  {
-    "title": "We'll_Sing_in_the_Sunshine",
-    "artist": "",
-    "file": "We'll_Sing_in_the_Sunshine.m4a",
-    "playlists": [],
-    "cover": "portadas/We'll_Sing_in_the_Sunshine.jpg"
-  },
-  {
-    "title": "Yesterday_(Remastered_2009)",
-    "artist": "",
-    "file": "Yesterday_(Remastered_2009).m4a",
-    "playlists": [],
-    "cover": "portadas/Yesterday_(Remastered_2009).jpg"
-  },
-  {
-    "title": "You_Were_On_My_Mind",
-    "artist": "",
-    "file": "You_Were_On_My_Mind.m4a",
-    "playlists": [],
-    "cover": "portadas/You_Were_On_My_Mind.jpg"
+    "title": "Escuela de Calor",
+    "artist": "12",
+    "file": "12 - Escuela de Calor.mp3",
+    "playlists": [
+      "Chipocludo Mix Vol. 2"
+    ],
+    "cover": ""
   }
 ]
