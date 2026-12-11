@@ -120,6 +120,11 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 #app.rocola .klabel{color:#ffd98a}
 #app.rocola .key{background:linear-gradient(#fafafa,#b9b9b9);border-color:#8a8a8a;border-bottom-color:#6f6f6f;color:#333;border-radius:14px 14px 6px 6px}
 #app.rocola .key.down{background:linear-gradient(#b0b0b0,#8f8f8f)}
+/* Portada en la etiqueta del casete */
+#label{position:relative}
+#label.hascov{padding-right:78px}
+#lcover{display:none;position:absolute;right:8px;top:6px;width:54px;height:54px;border-radius:4px;border:2px solid #fff;background:#ccc center center / cover no-repeat;-webkit-box-shadow:0 2px 6px rgba(0,0,0,.35);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#label.hascov #lcover{display:block}
 /* ---- Estilos nuevos (SVG) ---- */
 .stg{display:none;width:100%;position:relative}
 .stg:before{content:"";display:block;padding-top:75%}
@@ -166,7 +171,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     <div id="bezel">
       <div id="casewrap">
       <div id="cass">
-        <div id="label">
+        <div id="label"><div id="lcover"></div>
           <div id="np">Elige una canción</div>
           <div id="np2"></div>
           <div class="stripe"></div>
@@ -512,6 +517,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     $('cletter').textContent = (idx < 0) ? '\u266A' : t.charAt(0).toUpperCase();
     // Portada real: se muestra al terminar de cargar; si falla, queda la generada
     var cur = idx, sg = (idx >= 0) ? songs[idx] : null;
+    setCoverTargets(null);
     if (sg && sg.cover) {
       var parts = sg.cover.split('/'), k, im = new Image();
       for (k = 0; k < parts.length; k++) parts[k] = encodeURIComponent(parts[k]);
@@ -520,8 +526,26 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
         if (cur !== idx) return;
         $('cover').style.background = '#222 url("' + url + '") center center / cover no-repeat';
         $('cletter').textContent = '';
+        setCoverTargets(url);
       };
       im.src = url;
+    }
+  }
+  // Reparte la portada a la etiqueta del casete, la casetera portátil y el Discman
+  function setCoverTargets(url) {
+    var lc = $('lcover'), lab = $('label'), XL = 'http://www.w3.org/1999/xlink';
+    var els = [$('pcover'), $('dcover')], i;
+    if (lc) lc.style.backgroundImage = url ? 'url("' + url + '")' : 'none';
+    if (lab) lab.className = url ? 'hascov' : '';
+    for (i = 0; i < els.length; i++) {
+      if (!els[i]) continue;
+      if (url) {
+        els[i].setAttributeNS(XL, 'xlink:href', url);
+        els[i].setAttribute('href', url);
+        els[i].style.display = 'inline';
+      } else {
+        els[i].style.display = 'none';
+      }
     }
   }
   function mirror(src, dst) {
@@ -580,7 +604,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   function svgPortatil() {
     var o = '<rect x="30" y="50" width="500" height="340" rx="26" fill="url(#silver)" stroke="#6f757c" stroke-width="2"/>';
     o += '<rect x="55" y="75" width="450" height="170" rx="12" fill="#1b1d20"/><rect x="65" y="85" width="430" height="150" rx="9" fill="#d7dde0"/>';
-    o += '<rect x="80" y="95" width="400" height="46" rx="5" fill="#fbf7e8"/><text class="ttl" data-max="34" x="92" y="116" font-family="Courier New,monospace" font-size="17" font-weight="bold" fill="#2c3a44"></text><text class="art" data-max="46" x="92" y="133" font-family="Courier New,monospace" font-size="12" fill="#5b6a73"></text>';
+    o += '<rect x="80" y="95" width="400" height="46" rx="5" fill="#fbf7e8"/><defs><clipPath id="pclip"><rect x="438" y="99" width="38" height="38" rx="4"/></clipPath></defs><image id="pcover" x="438" y="99" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#pclip)" style="display:none"/><text class="ttl" data-max="32" x="92" y="116" font-family="Courier New,monospace" font-size="17" font-weight="bold" fill="#2c3a44"></text><text class="art" data-max="46" x="92" y="133" font-family="Courier New,monospace" font-size="12" fill="#5b6a73"></text>';
     o += '<rect x="80" y="150" width="400" height="70" rx="30" fill="#2a2e33"/><rect x="160" y="178" width="240" height="14" fill="#5a3f2c"/>';
     o += sSpin(sReel(140, 185, 24, '#e7ecee', '#2a2e33'), 140, 185, 2.4) + sSpin(sReel(420, 185, 24, '#e7ecee', '#2a2e33'), 420, 185, 2.4);
     var ks = [['rew', 'REW'], ['play', 'PLAY'], ['stop', 'STOP'], ['ff', 'FF'], ['next', 'NEXT']], k, x, ic;
@@ -635,7 +659,8 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     var o = '<rect x="85" y="38" width="390" height="350" rx="70" fill="url(#blueb)" stroke="#5d6e84" stroke-width="3"/>';
     o += '<circle cx="280" cy="205" r="128" fill="#222a33"/><circle cx="280" cy="205" r="120" fill="#10151b" opacity=".6"/>';
     var cd = '<circle cx="280" cy="205" r="112" fill="url(#cdg)"/>', i;
-    for (i = 1; i < 6; i++) cd += '<circle cx="280" cy="205" r="' + (112 - i * 13) + '" fill="none" stroke="#fff" stroke-width=".7" opacity=".5"/>';
+    cd += '<defs><clipPath id="cdclip"><circle cx="280" cy="205" r="112"/></clipPath></defs><image id="dcover" x="168" y="93" width="224" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#cdclip)" style="display:none"/>';
+    for (i = 1; i < 6; i++) cd += '<circle cx="280" cy="205" r="' + (112 - i * 13) + '" fill="none" stroke="#fff" stroke-width=".7" opacity=".28"/>';
     cd += '<line x1="280" y1="105" x2="280" y2="135" stroke="#778" stroke-width="2"/>';
     o += sSpin(cd, 280, 205, 4);
     o += '<circle cx="280" cy="205" r="36" fill="#d8dde3" stroke="#aab" stroke-width="1"/><circle cx="280" cy="205" r="16" fill="#222a33"/>';
