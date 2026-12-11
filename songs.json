@@ -1,21 +1,31 @@
 [
   {
+    "title": "Blowin_in_the_Wind",
+    "artist": "",
+    "file": "Blowin_in_the_Wind.m4a",
+    "playlists": [],
+    "cover": "portadas/Blowin_in_the_Wind.jpg"
+  },
+  {
     "title": "Green,_Green_(feat._Barry_Mcguire)",
     "artist": "",
     "file": "Green,_Green_(feat._Barry_Mcguire).m4a",
-    "playlists": []
+    "playlists": [],
+    "cover": "portadas/Green,_Green_(feat._Barry_Mcguire).jpg"
   },
   {
     "title": "I'll_See_Your_Light",
     "artist": "",
     "file": "I'll_See_Your_Light.m4a",
-    "playlists": []
+    "playlists": [],
+    "cover": "portadas/I'll_See_Your_Light.jpg"
   },
   {
     "title": "If_I_Had_a_Hammer_(Live_at_PJ's_1963)",
     "artist": "",
     "file": "If_I_Had_a_Hammer_(Live_at_PJ's_1963).m4a",
-    "playlists": []
+    "playlists": [],
+    "cover": "portadas/If_I_Had_a_Hammer_(Live_at_PJ's_1963).jpg"
   },
   {
     "title": "It_Ain't_Me_Babe",
@@ -23,7 +33,8 @@
     "file": "It_Ain't_Me_Babe.m4a",
     "playlists": [
       "bob dylan"
-    ]
+    ],
+    "cover": "portadas/It_Ain't_Me_Babe.jpg"
   },
   {
     "title": "Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete)",
@@ -31,62 +42,49 @@
     "file": "Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).m4a",
     "playlists": [
       "bob dylan"
-    ]
-  },
-  {
-    "title": "Prueba",
-    "artist": "",
-    "file": "Prueba.m4a",
-    "playlists": [
-      "bob dylan"
-    ]
-  },
-  {
-    "title": "Prueba1",
-    "artist": "",
-    "file": "Prueba1.mp3",
-    "playlists": []
+    ],
+    "cover": "portadas/Mr._Tambourine_Man_(Take_3_with_Band,_Incomplete).jpg"
   },
   {
     "title": "Silver_Threads_and_Golden_Needles",
     "artist": "",
     "file": "Silver_Threads_and_Golden_Needles.m4a",
-    "playlists": []
+    "playlists": [],
+    "cover": "portadas/Silver_Threads_and_Golden_Needles.jpg"
   },
   {
-    "title": "The Little Bird",
+    "title": "The_Little_Bird",
     "artist": "",
-    "file": "The Little Bird.m4a",
-    "playlists": []
-  },
-  {
-    "title": "The_Jerry_Lewis_Singers_Yesterday_And_Other_Folk_Rock_Hits",
-    "artist": "",
-    "file": "The_Jerry_Lewis_Singers_Yesterday_And_Other_Folk_Rock_Hits.m4a",
-    "playlists": []
+    "file": "The_Little_Bird.m4a",
+    "playlists": [],
+    "cover": "portadas/The_Little_Bird.jpg"
   },
   {
     "title": "Walk_Right_In",
     "artist": "",
     "file": "Walk_Right_In.m4a",
-    "playlists": []
+    "playlists": [],
+    "cover": "portadas/Walk_Right_In.jpg"
   },
   {
     "title": "We'll_Sing_in_the_Sunshine",
     "artist": "",
     "file": "We'll_Sing_in_the_Sunshine.m4a",
-    "playlists": []
+    "playlists": [],
+    "cover": "portadas/We'll_Sing_in_the_Sunshine.jpg"
   },
   {
     "title": "Yesterday_(Remastered_2009)",
     "artist": "",
     "file": "Yesterday_(Remastered_2009).m4a",
-    "playlists": []
+    "playlists": [],
+    "cover": "portadas/Yesterday_(Remastered_2009).jpg"
   },
   {
     "title": "You_Were_On_My_Mind",
     "artist": "",
     "file": "You_Were_On_My_Mind.m4a",
-    "playlists": []
+    "playlists": [],
+    "cover": "portadas/You_Were_On_My_Mind.jpg"
   }
 ]

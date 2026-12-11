@@ -510,6 +510,19 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360;
     $('cover').style.background = 'linear-gradient(135deg,hsl(' + h + ',75%,62%),hsl(' + ((h + 60) % 360) + ',70%,42%))';
     $('cletter').textContent = (idx < 0) ? '\u266A' : t.charAt(0).toUpperCase();
+    // Portada real: se muestra al terminar de cargar; si falla, queda la generada
+    var cur = idx, sg = (idx >= 0) ? songs[idx] : null;
+    if (sg && sg.cover) {
+      var parts = sg.cover.split('/'), k, im = new Image();
+      for (k = 0; k < parts.length; k++) parts[k] = encodeURIComponent(parts[k]);
+      var url = parts.join('/');
+      im.onload = function () {
+        if (cur !== idx) return;
+        $('cover').style.background = '#222 url("' + url + '") center center / cover no-repeat';
+        $('cletter').textContent = '';
+      };
+      im.src = url;
+    }
   }
   function mirror(src, dst) {
     var f = function () { dst.textContent = src.textContent; };
