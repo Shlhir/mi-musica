@@ -93,33 +93,6 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 #vnp2{font-size:14px;color:#c9bff5;margin-top:3px;min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app.vinilo #deck{background:linear-gradient(160deg,#3b3560,#241f3d 70%);border-color:#171329}
 #app.vinilo #brand{color:#c9bff5}
-/* ---- Estilo rocola ---- */
-#jstage{display:none;position:relative;width:100%;border-radius:46% 46% 10px 10px / 34% 34% 10px 10px;background:radial-gradient(circle at 50% 38%,#3a2310,#0d0805 72%);border:5px solid #d9b36a;overflow:hidden;-webkit-box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 0 2px #7a5a22;box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 0 0 2px #7a5a22}
-#jstage:before{content:"";display:block;padding-top:74%}
-#app.rocola #jstage{display:block}
-#app.rocola #bezel{display:none}
-.jtube{position:absolute;top:16%;bottom:6%;width:5%;border-radius:10px;background:linear-gradient(180deg,#ff3d6e,#ffb02e,#3dd6ff,#ff3d6e,#ffb02e);background-size:100% 300%;opacity:.5;-webkit-animation:glide 3s linear infinite;animation:glide 3s linear infinite;-webkit-animation-play-state:paused;animation-play-state:paused}
-.jtube.l{left:5%}
-.jtube.r{right:5%}
-#jstage.playing .jtube{opacity:1;-webkit-animation-play-state:running;animation-play-state:running;-webkit-box-shadow:0 0 14px rgba(255,176,46,.8);box-shadow:0 0 14px rgba(255,176,46,.8)}
-@-webkit-keyframes glide{from{background-position:0 0}to{background-position:0 300%}}
-@keyframes glide{from{background-position:0 0}to{background-position:0 300%}}
-#jdiscwrap{position:absolute;left:50%;top:13%;width:46%;margin-left:-23%;border-radius:50%;-webkit-box-shadow:0 0 40px rgba(255,176,46,.35);box-shadow:0 0 40px rgba(255,176,46,.35)}
-#jdiscwrap:before{content:"";display:block;padding-top:100%}
-#jdisc{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;background:linear-gradient(100deg,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.12) 100%),repeating-radial-gradient(circle at 50% 50%,#0d0d10 0,#0d0d10 2px,#1b1b22 2px,#1b1b22 4px);-webkit-animation:spin 3s linear infinite;animation:spin 3s linear infinite;-webkit-animation-play-state:paused;animation-play-state:paused}
-#jstage.playing #jdisc{-webkit-animation-play-state:running;animation-play-state:running}
-#jlabel{position:absolute;left:32%;top:32%;right:32%;bottom:32%;border-radius:50%;background:#e0364b}
-#jlabel:before{content:"";position:absolute;left:50%;top:9%;width:12%;height:12%;margin-left:-6%;border-radius:50%;background:#7a1020}
-#jlabel:after{content:"";position:absolute;left:46%;top:46%;width:8%;height:8%;border-radius:50%;background:#15110d}
-#jcard{position:absolute;left:16%;right:16%;bottom:7%;background:#f3e8c8;border:2px solid #b8923f;border-radius:4px;padding:5px 8px;text-align:center}
-#jt{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:17px;color:#7a1f1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#jt2{font-family:Georgia,"Times New Roman",serif;font-size:12px;color:#7a5a22;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#app.rocola #deck{background:linear-gradient(160deg,#8a2222,#4d1014 70%);border-color:#d9b36a;border-radius:70px 70px 18px 18px / 60px 60px 18px 18px;padding:30px 20px 16px}
-#app.rocola #brand{color:#ffd98a}
-#app.rocola #grille{background:repeating-linear-gradient(90deg,#1b1209 0,#1b1209 3px,#8a6a2c 3px,#8a6a2c 5px)}
-#app.rocola .klabel{color:#ffd98a}
-#app.rocola .key{background:linear-gradient(#fafafa,#b9b9b9);border-color:#8a8a8a;border-bottom-color:#6f6f6f;color:#333;border-radius:14px 14px 6px 6px}
-#app.rocola .key.down{background:linear-gradient(#b0b0b0,#8f8f8f)}
 /* Portada en la etiqueta del casete */
 #label{position:relative}
 #label.hascov{padding-right:78px}
@@ -129,8 +102,8 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 .stg{display:none;width:100%;position:relative}
 .stg:before{content:"";display:block;padding-top:75%}
 .stg svg{position:absolute;top:0;left:0;width:100%;height:100%}
-#app.portatil #sg_portatil,#app.boombox #sg_boombox,#app.mini #sg_mini,#app.discman #sg_discman,#app.consola #sg_consola{display:block}
-#app.portatil #bezel,#app.boombox #bezel,#app.mini #bezel,#app.discman #bezel,#app.consola #bezel{display:none}
+#app.portatil #sg_portatil,#app.consola #sg_consola,#app.rueda #sg_rueda,#app.retro #sg_retro,#app.viz #sg_viz,#app.neon #sg_neon,#app.minimal #sg_minimal{display:block}
+#bezel{display:none}
 #app.s4 #grille{display:none}
 #app.s4 .kcol{display:none}
 #app.s4 .kcol.kx{display:block;-webkit-flex:0 0 130px;flex:0 0 130px}
@@ -140,17 +113,22 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
 #app.s4 #brand{color:#b9b2a6}
 #app.consola #deck{background:linear-gradient(160deg,#4a2c16,#1f1209 70%);border-color:#0d0805}
 #app.consola #brand{color:#d9b36a}
-#app.consola #seekrow,#app.consola #keys,#app.vinilo #seekrow,#app.vinilo #keys,#app.vinilo #grille{display:none}
 #peek{display:none}
-#app.full.vinilo{background:#2a2447}
-#app.full.consola,#app.full.vinilo{padding:0}
-#app.full.consola #deck{padding:0;border:0;border-radius:0;background:none;-webkit-box-shadow:none;box-shadow:none}
-#app.full.vinilo #deck{padding:14px;border:0;border-radius:0;background:none;-webkit-box-shadow:none;box-shadow:none}
-#app.full.consola #brand,#app.full.vinilo #brand{display:none}
-#app.full.consola.showbar #brand,#app.full.vinilo.showbar #brand{display:-webkit-flex;display:flex;position:absolute;top:10px;right:10px;z-index:25;background:rgba(20,12,6,.9);padding:6px;border-radius:18px;margin:0}
-#app.full.consola #brand>span:first-child,#app.full.vinilo #brand>span:first-child{display:none}
-#app.full.consola #smenu,#app.full.vinilo #smenu{top:58px;right:10px}
-#app.full.consola #peek,#app.full.vinilo #peek{display:block;position:fixed;top:6px;right:6px;z-index:30;width:36px;height:36px;border-radius:18px;border:1px solid #6f4e28;background:rgba(42,29,18,.5);color:#e6c88a;font-size:20px;line-height:30px;padding:0;opacity:.45;outline:none}
+#app.consola #seekrow,#app.vinilo #seekrow,#app.rueda #seekrow,#app.retro #seekrow,#app.viz #seekrow,#app.neon #seekrow,#app.minimal #seekrow,#app.consola #keys,#app.vinilo #keys,#app.rueda #keys,#app.retro #keys,#app.viz #keys,#app.neon #keys,#app.minimal #keys,#app.vinilo #grille{display:none}
+#app.rueda #deck{background:linear-gradient(160deg,#34373d,#1d1f23 70%);border-color:#0e0f11}#app.rueda #brand{color:#c4c7cd}
+#app.retro #deck{background:linear-gradient(160deg,#161a26,#0b0d12 70%);border-color:#05060a}#app.retro #brand{color:#8f9ab8}
+#app.viz #deck{background:#080a1c;border-color:#02030a}#app.viz #brand{color:#8f9cff}
+#app.neon #deck{background:linear-gradient(180deg,#12002b,#3b0a5c);border-color:#ff3bd1}#app.neon #brand{color:#ff9be8}
+#app.minimal #deck{background:#f3f0ea;border-color:#d9d2c4}#app.minimal #brand{color:#8a857b}
+#app.full.vinilo{background:#2a2447}#app.full.rueda{background:#2a2d33}#app.full.retro{background:#0b0d12}#app.full.viz{background:#080a1c}#app.full.neon{background:#1e0540}#app.full.minimal{background:#f3f0ea}
+#app.full.consola,#app.full.vinilo,#app.full.rueda,#app.full.retro,#app.full.viz,#app.full.neon,#app.full.minimal{padding:0}
+#app.full.consola #deck,#app.full.vinilo #deck,#app.full.rueda #deck,#app.full.retro #deck,#app.full.viz #deck,#app.full.neon #deck,#app.full.minimal #deck{padding:0;border:0;border-radius:0;background:none;-webkit-box-shadow:none;box-shadow:none}
+#app.full.vinilo #deck{padding:14px}
+#app.full.consola #brand,#app.full.vinilo #brand,#app.full.rueda #brand,#app.full.retro #brand,#app.full.viz #brand,#app.full.neon #brand,#app.full.minimal #brand{display:none}
+#app.full.consola.showbar #brand,#app.full.vinilo.showbar #brand,#app.full.rueda.showbar #brand,#app.full.retro.showbar #brand,#app.full.viz.showbar #brand,#app.full.neon.showbar #brand,#app.full.minimal.showbar #brand{display:-webkit-flex;display:flex;position:absolute;top:10px;right:10px;z-index:25;background:rgba(20,12,6,.9);padding:6px;border-radius:18px;margin:0}
+#app.full.consola #brand>span:first-child,#app.full.vinilo #brand>span:first-child,#app.full.rueda #brand>span:first-child,#app.full.retro #brand>span:first-child,#app.full.viz #brand>span:first-child,#app.full.neon #brand>span:first-child,#app.full.minimal #brand>span:first-child{display:none}
+#app.full.consola #smenu,#app.full.vinilo #smenu,#app.full.rueda #smenu,#app.full.retro #smenu,#app.full.viz #smenu,#app.full.neon #smenu,#app.full.minimal #smenu{top:58px;right:10px}
+#app.full.consola #peek,#app.full.vinilo #peek,#app.full.rueda #peek,#app.full.retro #peek,#app.full.viz #peek,#app.full.neon #peek,#app.full.minimal #peek{display:block;position:fixed;top:6px;right:6px;z-index:30;width:36px;height:36px;border-radius:18px;border:1px solid #6f4e28;background:rgba(42,29,18,.5);color:#e6c88a;font-size:20px;line-height:30px;padding:0;opacity:.45;outline:none}
 .svgact{cursor:pointer}
 .svgact:active{opacity:.7}
 .stg svg.playing .pl{display:none}
@@ -207,12 +185,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
       <div id="pivot" data-act="play"></div>
     </div>
     <div id="vinfo"><div id="vnp"></div><div id="vnp2"></div></div>
-    <div id="jstage">
-      <div class="jtube l"></div><div class="jtube r"></div>
-      <div id="jdiscwrap"><div id="jdisc"><div id="jlabel"></div></div></div>
-      <div id="jcard"><div id="jt"></div><div id="jt2"></div></div>
-    </div>
-    <div class="stg" id="sg_portatil"></div><div class="stg" id="sg_boombox"></div><div class="stg" id="sg_mini"></div><div class="stg" id="sg_discman"></div><div class="stg" id="sg_consola"></div>
+    <div class="stg" id="sg_portatil"></div><div class="stg" id="sg_consola"></div><div class="stg" id="sg_rueda"></div><div class="stg" id="sg_retro"></div><div class="stg" id="sg_viz"></div><div class="stg" id="sg_neon"></div><div class="stg" id="sg_minimal"></div>
     <div id="seekrow">
       <input type="range" id="seek" min="0" max="1000" value="0">
       <div id="lcd"><span id="cur">0:00</span><span class="sep">/</span><span id="dur">0:00</span></div>
@@ -318,7 +291,6 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     $('play').className = 'key' + (p ? '' : ' down');
     $('cass').className = p ? '' : 'playing';
     $('vstage').className = p ? '' : 'playing';
-    $('jstage').className = p ? '' : 'playing';
     armUpdate();
     var ss = document.querySelectorAll('.stg svg'), q;
     for (q = 0; q < ss.length; q++) {
@@ -500,9 +472,9 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   setPlayIcon();
 
   // ---- Ocultar / mostrar lista ----
-  var fullMode = false, styleMode = 'casete', showBar = false, barTimer = null;
-  var STYLES = [['casete', 'Casete'], ['portatil', 'Casetera portátil'], ['boombox', 'Radiograbadora'], ['mini', 'Minicomponente'], ['discman', 'Discman'], ['consola', 'Consola de madera'], ['vinilo', 'Vinilo'], ['rocola', 'Rocola']];
-  var S4 = { portatil: 1, boombox: 1, mini: 1, discman: 1, consola: 1 };
+  var fullMode = false, styleMode = 'consola', showBar = false, barTimer = null;
+  var STYLES = [['consola', 'Consola de madera'], ['rueda', 'Rueda'], ['retro', 'Retro Amp'], ['viz', 'Visualizador'], ['neon', 'Neón / synthwave'], ['minimal', 'Minimalista'], ['portatil', 'Casetera portátil'], ['vinilo', 'Vinilo']];
+  var S4 = { portatil: 1, consola: 1, rueda: 1, retro: 1, viz: 1, neon: 1, minimal: 1 };
   function styleName(k) { var i; for (i = 0; i < STYLES.length; i++) if (STYLES[i][0] === k) return STYLES[i][1]; return 'Casete'; }
   function buildMenu() {
     var h = '', i;
@@ -513,7 +485,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     var c = [];
     if (fullMode) c.push('full');
     if (fullMode && showBar) c.push('showbar');
-    if (styleMode !== 'casete') c.push(styleMode);
+    c.push(styleMode);
     if (S4[styleMode]) c.push('s4');
     $('app').className = c.join(' ');
     $('toggle').textContent = fullMode ? 'MOSTRAR LISTA' : 'OCULTAR LISTA';
@@ -533,7 +505,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     }
     d.style.webkitTransform = 'translate(-50%,-50%)'; d.style.transform = 'translate(-50%,-50%)';
     w = d.offsetWidth; h = d.offsetHeight;
-    pad = (styleMode === 'consola' || styleMode === 'vinilo') ? 0 : 16;
+    pad = (styleMode === 'portatil') ? 16 : 0;
     aw = a.clientWidth - pad; ah = a.clientHeight - pad;
     if (!w || !h) return;
     sc = Math.min(aw / w, ah / h);
@@ -624,7 +596,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   // Reparte la portada a la etiqueta del casete, la casetera portátil y el Discman
   function setCoverTargets(url) {
     var lc = $('lcover'), lab = $('label'), XL = 'http://www.w3.org/1999/xlink';
-    var els = [$('pcover'), $('dcover'), $('ccover')], i;
+    var els = [$('pcover'), $('ccover'), $('rcover'), $('mcover')], i;
     if (lc) lc.style.backgroundImage = url ? 'url("' + url + '")' : 'none';
     if (lab) lab.className = url ? 'hascov' : '';
     for (i = 0; i < els.length; i++) {
@@ -646,15 +618,13 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   }
   mirror($('np'), $('vnp'));
   mirror($('np2'), $('vnp2'));
-  mirror($('np'), $('jt'));
-  mirror($('np2'), $('jt2'));
   (function () {
     var MO = window.MutationObserver || window.WebKitMutationObserver;
     if (MO) new MO(paintCover).observe($('np'), { childList: true, characterData: true, subtree: true });
     paintCover();
   })();
 
-  // ---- Estilos nuevos (SVG): casetera portátil, radiograbadora, minicomponente, discman ----
+  // ---- Estilos SVG ----
   function sIcon(t, cx, cy, s, c) {
     var h = s / 2, o = '';
     if (t == 'play') o = '<polygon points="' + (cx - h * .7) + ',' + (cy - h) + ' ' + (cx + h) + ',' + cy + ' ' + (cx - h * .7) + ',' + (cy + h) + '" fill="' + c + '"/>';
@@ -694,6 +664,10 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     '<radialGradient id="vuface" cx=".5" cy=".4"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#e3cd88"/></radialGradient>' +
     '<radialGradient id="knb" cx=".35" cy=".3"><stop offset="0" stop-color="#f0dc9a"/><stop offset=".6" stop-color="#b58d3f"/><stop offset="1" stop-color="#6e4f1c"/></radialGradient>' +
     '<linearGradient id="keyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e6c8"/><stop offset="1" stop-color="#bfae85"/></linearGradient>' +
+    '<linearGradient id="rbody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9dadd"/><stop offset=".5" stop-color="#f4f4f6"/><stop offset="1" stop-color="#cfd0d4"/></linearGradient>' +
+    '<linearGradient id="rscr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1f7"/><stop offset="1" stop-color="#b9cbd8"/></linearGradient>' +
+    '<radialGradient id="rwheel" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d6d7da"/></radialGradient>' +
+    '<linearGradient id="rtb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a4a6a"/><stop offset="1" stop-color="#1c2438"/></linearGradient>' +
     '</defs>';
 
   function svgPortatil() {
@@ -712,43 +686,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     return o;
   }
 
-  function svgBoombox() {
-    var o = '<path d="M130 100 V62 Q130 38 154 38 H406 Q430 38 430 62 V100" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round"/>';
-    o += '<rect x="20" y="95" width="520" height="295" rx="24" fill="#2f3237" stroke="#1a1c1f" stroke-width="3"/>';
-    var sp = [[120, 250], [440, 250]], i, j, k;
-    for (i = 0; i < 2; i++) o += '<circle cx="' + sp[i][0] + '" cy="' + sp[i][1] + '" r="92" fill="#121316" stroke="#4a4e56" stroke-width="3"/>' + sRings(sp[i][0], sp[i][1], 80, '#2c2f36', 5) + '<circle cx="' + sp[i][0] + '" cy="' + sp[i][1] + '" r="34" fill="url(#cone)"/><circle cx="' + sp[i][0] + '" cy="' + sp[i][1] + '" r="10" fill="#26282d"/>';
-    o += '<rect x="212" y="110" width="136" height="26" rx="4" fill="#0e2214"/><text class="ttl" data-max="14" x="280" y="129" text-anchor="middle" font-family="Courier New,monospace" font-size="15" font-weight="bold" fill="#68ff94"></text>';
-    o += '<rect x="212" y="144" width="136" height="68" rx="8" fill="#16181b" stroke="#555a63" stroke-width="2"/><rect x="222" y="152" width="116" height="52" rx="26" fill="#23262b"/>' + sSpin(sReel(248, 178, 15, '#e9edf0', '#23262b'), 248, 178, 2.4) + sSpin(sReel(312, 178, 15, '#e9edf0', '#23262b'), 312, 178, 2.4);
-    o += '<rect x="212" y="222" width="136" height="60" rx="6" fill="#0c0d0f"/>';
-    for (i = 0; i < 10; i++) for (j = 0; j < 9; j++) {
-      o += '<rect class="bs" data-c="' + i + '" data-j="' + j + '" x="' + (218 + i * 12.5) + '" y="' + (276 - j * 6) + '" width="9" height="4.5" opacity=".12" fill="' + (j < 4 ? '#3be26b' : (j < 6 ? '#f4d33a' : '#ff4747')) + '"/>';
-    }
-    var ks = ['rew', 'play', 'stop', 'ff', 'next'], x, ic;
-    for (k = 0; k < 5; k++) {
-      x = 210 + k * 28;
-      ic = ks[k] === 'play' ? sSwap(x + 13, 314, 12, '#eee') : sIcon(ks[k], x + 13, 314, 12, '#eee');
-      o += sAct(ks[k], '<rect x="' + x + '" y="292" width="26" height="44" rx="4" fill="url(#gkey)" stroke="#111" stroke-width="1.5"/>' + ic);
-    }
-    o += '<text x="280" y="372" text-anchor="middle" font-size="10" fill="#9aa0a8" letter-spacing="3">MI MÚSICA</text>';
-    return o;
-  }
 
-  function svgMini() {
-    var o = '<rect x="20" y="95" width="520" height="240" rx="8" fill="#17181a" stroke="#6f737a" stroke-width="3"/><rect x="26" y="101" width="508" height="6" fill="#8f949b"/>';
-    o += '<text x="40" y="126" font-size="11" fill="#9aa0a8" letter-spacing="3">MI MÚSICA</text><text x="520" y="126" text-anchor="end" font-size="10" fill="#6e747c" letter-spacing="2">COMPACT DISC · STEREO</text>';
-    o += '<rect x="40" y="140" width="150" height="46" rx="5" fill="#0a0a0b" stroke="#3a3d42" stroke-width="2"/><rect x="48" y="161" width="134" height="4" fill="#6c7078"/><text x="115" y="206" text-anchor="middle" font-size="9" fill="#7a7f87" letter-spacing="2">DISC</text>';
-    o += '<rect x="208" y="136" width="236" height="104" rx="6" fill="#06190c" stroke="#2d4a35" stroke-width="2"/>';
-    o += '<text class="ttl" data-max="14" x="222" y="170" font-family="Courier New,monospace" font-size="24" font-weight="bold" fill="#5cff8c"></text><text class="art" data-max="30" x="222" y="188" font-family="Courier New,monospace" font-size="11" fill="#3fbf63"></text><text class="tm" x="430" y="152" text-anchor="end" font-family="Courier New,monospace" font-size="12" fill="#5cff8c">0:00</text>';
-    var i;
-    for (i = 0; i < 16; i++) o += '<rect class="mb" x="' + (222 + i * 13) + '" y="229" width="9" height="3" fill="#37d964"/>';
-    o += sKnob(490, 185, 32, 'kn2', '#333', -60) + '<text x="490" y="236" text-anchor="middle" font-size="9" fill="#9aa0a8" letter-spacing="2">VOLUME</text>';
-    var ks = ['prev', 'playonly', 'pause', 'stop', 'next', 'rew', 'ff'], ic = ['prev', 'play', 'pause', 'stop', 'next', 'rew', 'ff'], x;
-    for (i = 0; i < 7; i++) {
-      x = 40 + i * 70;
-      o += sAct(ks[i], '<rect x="' + x + '" y="262" width="60" height="42" rx="5" fill="url(#gkey)" stroke="#0b0b0c" stroke-width="2"/>' + sIcon(ic[i], x + 30, 283, 14, '#ecf0f2'));
-    }
-    return o;
-  }
 
   function svgConsola() {
     var o = '<rect width="560" height="420" rx="14" fill="url(#woodp)"/>', i, a, g, k, x;
@@ -805,23 +743,105 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     return o;
   }
 
-  function svgDiscman() {
-    var o = '<rect x="85" y="38" width="390" height="350" rx="70" fill="url(#blueb)" stroke="#5d6e84" stroke-width="3"/>';
-    o += '<circle cx="280" cy="205" r="128" fill="#222a33"/><circle cx="280" cy="205" r="120" fill="#10151b" opacity=".6"/>';
-    var cd = '<circle cx="280" cy="205" r="112" fill="url(#cdg)"/>', i;
-    cd += '<defs><clipPath id="cdclip"><circle cx="280" cy="205" r="112"/></clipPath></defs><image id="dcover" x="168" y="93" width="224" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#cdclip)" style="display:none"/>';
-    for (i = 1; i < 6; i++) cd += '<circle cx="280" cy="205" r="' + (112 - i * 13) + '" fill="none" stroke="#fff" stroke-width=".7" opacity=".28"/>';
-    cd += '<line x1="280" y1="105" x2="280" y2="135" stroke="#778" stroke-width="2"/>';
-    o += sSpin(cd, 280, 205, 4);
-    o += '<circle cx="280" cy="205" r="36" fill="#d8dde3" stroke="#aab" stroke-width="1"/><circle cx="280" cy="205" r="16" fill="#222a33"/>';
-    o += '<path d="M180 135 A120 120 0 0 1 330 100" fill="none" stroke="#fff" stroke-width="10" opacity=".28" stroke-linecap="round"/>';
-    o += '<rect x="205" y="52" width="150" height="26" rx="4" fill="#9fc79f" stroke="#4e6c4e" stroke-width="2"/><text class="ttl" data-max="17" x="280" y="70" text-anchor="middle" font-family="Courier New,monospace" font-size="14" font-weight="bold" fill="#1d3a1d"></text>';
-    var ks = ['prev', 'play', 'stop', 'next'], cx;
+
+
+  function sSector(cx, cy, R, r, a1, a2) {
+    function pt(a, rad) { var t = a * Math.PI / 180; return (cx + rad * Math.cos(t)).toFixed(1) + ' ' + (cy + rad * Math.sin(t)).toFixed(1); }
+    return '<path d="M' + pt(a1, R) + ' A' + R + ' ' + R + ' 0 0 1 ' + pt(a2, R) + ' L' + pt(a2, r) + ' A' + r + ' ' + r + ' 0 0 0 ' + pt(a1, r) + ' Z"';
+  }
+  function svgRueda() {
+    var o = '<rect width="560" height="420" rx="14" fill="#2a2d33"/>';
+    o += '<rect x="160" y="14" width="240" height="392" rx="22" fill="url(#rbody)" stroke="#8d8f95" stroke-width="2"/>';
+    o += '<rect x="178" y="32" width="204" height="150" rx="6" fill="#222"/><rect x="183" y="37" width="194" height="140" rx="3" fill="url(#rscr)"/>';
+    o += '<rect x="183" y="37" width="194" height="18" fill="#9fb4c4"/><text x="280" y="50" font-size="11" text-anchor="middle" fill="#223" font-weight="bold" font-family="Helvetica,Arial,sans-serif">Reproduciendo</text>';
+    o += '<rect x="192" y="66" width="62" height="62" rx="3" fill="#7a5bd6"/><text x="223" y="108" font-size="34" text-anchor="middle" fill="#fff">&#9834;</text>';
+    o += '<defs><clipPath id="rclip"><rect x="192" y="66" width="62" height="62" rx="3"/></clipPath></defs><image id="rcover" x="192" y="66" width="62" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#rclip)" style="display:none"/>';
+    o += '<text class="ttl" data-max="16" x="264" y="84" font-size="12" font-weight="bold" fill="#123" font-family="Helvetica,Arial,sans-serif"></text>';
+    o += '<text class="art" data-max="20" x="264" y="101" font-size="10" fill="#345" font-family="Helvetica,Arial,sans-serif"></text>';
+    o += '<rect x="192" y="146" width="176" height="7" rx="3" fill="#fff" stroke="#8aa" stroke-width=".8"/><rect class="pf" data-w="176" x="192" y="146" width="0" height="7" rx="3" fill="#3b8ee0"/>';
+    o += '<text class="tm" x="192" y="168" font-size="9" fill="#234" font-family="Helvetica,Arial,sans-serif">0:00</text><text class="td" x="368" y="168" font-size="9" text-anchor="end" fill="#234" font-family="Helvetica,Arial,sans-serif">0:00</text>';
+    o += '<rect data-seek="1" x="188" y="138" width="184" height="26" fill="#fff" fill-opacity="0"/>';
+    o += '<circle cx="280" cy="296" r="92" fill="url(#rwheel)" stroke="#b9bac0" stroke-width="2"/>';
+    var secs = [['stop', -135, -45, 280, 233], ['prev', 135, 225, 217, 296], ['next', -45, 45, 343, 296], ['play', 45, 135, 280, 359]], i, a, ic;
     for (i = 0; i < 4; i++) {
-      cx = 190 + i * 60;
-      o += sAct(ks[i], '<circle cx="' + cx + '" cy="352" r="22" fill="url(#gkey)" stroke="#222" stroke-width="2"/>' + (ks[i] === 'play' ? sSwap(cx, 352, 12, '#eee') : sIcon(ks[i], cx, 352, 12, '#eee')));
+      a = secs[i];
+      ic = a[0] === 'play' ? sSwap(a[3], a[4], 14, '#6a6c72') : sIcon(a[0], a[3], a[4], 14, '#6a6c72');
+      o += sAct(a[0], sSector(280, 296, 92, 36, a[1], a[2]) + ' fill="#fff" fill-opacity="0"/>' + ic);
     }
-    o += '<rect x="470" y="150" width="8" height="100" rx="4" fill="#4a566a"/><rect x="466" y="168" width="16" height="22" rx="4" fill="#dfe6ee" stroke="#556"/>';
+    o += sAct('play', '<circle cx="280" cy="296" r="34" fill="#eceef0" stroke="#c5c6cb" stroke-width="2"/>');
+    return o;
+  }
+  function svgRetro() {
+    var o = '<rect width="560" height="420" rx="14" fill="#0b0d12"/>', i, j, k, M = 'font-family="Courier New,monospace"';
+    o += '<rect x="60" y="20" width="440" height="200" fill="#2b2f3a" stroke="#6b7288" stroke-width="2"/><rect x="62" y="22" width="436" height="16" fill="url(#rtb)"/><text x="72" y="34" font-size="10" fill="#cfd8ee" ' + M + ' letter-spacing="2">RETRO AMP</text><rect x="470" y="26" width="8" height="8" fill="#9aa4bd"/><rect x="482" y="26" width="8" height="8" fill="#e0452b"/>';
+    o += '<rect x="72" y="46" width="130" height="64" fill="#04100a" stroke="#000"/><text class="tm" x="137" y="92" text-anchor="middle" font-size="38" ' + M + ' fill="#2cff6a">0:00</text>';
+    o += '<rect x="212" y="46" width="276" height="64" fill="#04100a" stroke="#000"/>';
+    for (i = 0; i < 28; i++) for (j = 0; j < 8; j++) {
+      o += '<rect class="rb" data-c="' + i + '" data-j="' + j + '" x="' + (218 + i * 9.45) + '" y="' + (103 - j * 7) + '" width="7.4" height="5" opacity=".12" fill="' + (j < 4 ? '#25d94a' : (j < 6 ? '#d9d325' : '#e0452b')) + '"/>';
+    }
+    o += '<rect x="72" y="118" width="416" height="20" fill="#04100a" stroke="#000"/><text class="ttl" data-max="34" x="80" y="132" font-size="12" ' + M + ' fill="#2cff6a"></text><text class="art" data-max="19" x="480" y="132" text-anchor="end" font-size="11" ' + M + ' fill="#1f9a45"></text>';
+    o += '<rect x="72" y="148" width="416" height="9" fill="#12161f" stroke="#5a6278"/><rect class="pf" data-w="416" x="72" y="148" width="0" height="9" fill="#46c2ff"/><rect class="pt" data-x0="72" data-w="416" data-off="6" x="66" y="145" width="12" height="15" fill="#c9d1e6" stroke="#556"/><rect data-seek="1" x="68" y="142" width="424" height="22" fill="#fff" fill-opacity="0"/>';
+    var bt = ['prev', 'playonly', 'pause', 'stop', 'next'];
+    for (i = 0; i < 5; i++) o += sAct(bt[i], '<rect x="' + (72 + i * 46) + '" y="172" width="40" height="30" fill="#3b4152" stroke="#8892ab"/>' + sIcon(bt[i] === 'playonly' ? 'play' : bt[i], 92 + i * 46, 187, 12, '#e5ebfa'));
+    o += '<text x="330" y="193" font-size="11" fill="#9aa4bd" ' + M + '>TOTAL</text><text class="td" x="385" y="193" font-size="13" ' + M + ' fill="#2cff6a">0:00</text><text x="488" y="193" text-anchor="end" font-size="10" fill="#6b7288" ' + M + '>STEREO</text>';
+    o += '<rect x="60" y="232" width="440" height="168" fill="#2b2f3a" stroke="#6b7288" stroke-width="2"/><rect x="62" y="234" width="436" height="16" fill="url(#rtb)"/><text x="72" y="246" font-size="10" fill="#cfd8ee" ' + M + ' letter-spacing="2">LISTA</text>';
+    o += '<rect x="70" y="256" width="420" height="136" fill="#04100a"/>';
+    for (k = 0; k < 6; k++) {
+      o += '<rect class="rwb" x="70" y="' + (258 + k * 21) + '" width="420" height="19" fill="#1b4fd1" opacity="0"/><text class="rw" data-r="' + k + '" x="78" y="' + (272 + k * 21) + '" font-size="12" ' + M + ' fill="#2cff6a"></text>';
+      o += '<rect class="rh" data-row="' + k + '" x="70" y="' + (258 + k * 21) + '" width="420" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/>';
+    }
+    return o;
+  }
+  function svgViz() {
+    var o = '<rect width="560" height="420" rx="14" fill="#080a1c"/>', i, w = (492 - 4 * 35) / 36, x;
+    o += '<defs><linearGradient id="vgrad" gradientUnits="userSpaceOnUse" x1="0" y1="270" x2="0" y2="40"><stop offset="0" stop-color="#19d3ff"/><stop offset=".55" stop-color="#8a5cff"/><stop offset="1" stop-color="#ff3bd1"/></linearGradient><pattern id="vstr" width="4" height="7" patternUnits="userSpaceOnUse"><rect y="5" width="4" height="2" fill="#080a1c"/></pattern></defs>';
+    for (i = 0; i < 36; i++) {
+      x = 34 + i * (w + 4);
+      o += '<rect class="vb" x="' + x.toFixed(2) + '" y="266" width="' + w.toFixed(2) + '" height="4" fill="url(#vgrad)"/><rect class="vr" x="' + x.toFixed(2) + '" y="278" width="' + w.toFixed(2) + '" height="1" fill="url(#vgrad)" opacity=".25"/><rect class="vk" x="' + x.toFixed(2) + '" y="262" width="' + w.toFixed(2) + '" height="2" fill="#e8ecff"/>';
+    }
+    o += '<rect x="30" y="30" width="500" height="320" fill="url(#vstr)" style="pointer-events:none"/>';
+    o += '<text class="ttl" data-max="26" x="280" y="316" font-size="22" text-anchor="middle" font-weight="bold" fill="#fff" font-family="Helvetica,Arial,sans-serif"></text><text class="art" data-max="40" x="280" y="337" font-size="13" text-anchor="middle" fill="#9fb0ff" font-family="Helvetica,Arial,sans-serif"></text>';
+    o += '<rect x="70" y="356" width="420" height="4" rx="2" fill="#2b2f5a"/><rect class="pf" data-w="420" x="70" y="356" width="0" height="4" rx="2" fill="#19d3ff"/><circle class="pc" data-x0="70" data-w="420" cx="70" cy="358" r="6" fill="#fff"/><rect data-seek="1" x="66" y="346" width="428" height="24" fill="#fff" fill-opacity="0"/>';
+    o += '<text class="tm" x="62" y="362" text-anchor="end" font-size="10" fill="#9fb0ff" font-family="Helvetica,Arial,sans-serif">0:00</text><text class="td" x="498" y="362" font-size="10" fill="#9fb0ff" font-family="Helvetica,Arial,sans-serif">0:00</text>';
+    var ks = ['prev', 'play', 'next'], cx;
+    for (i = 0; i < 3; i++) {
+      cx = 232 + i * 48;
+      o += sAct(ks[i], '<circle cx="' + cx + '" cy="395" r="19" fill="#1b1f4a" stroke="#3a4090" stroke-width="1.5"/>' + (ks[i] === 'play' ? sSwap(cx, 395, 13, '#fff') : sIcon(ks[i], cx, 395, 13, '#cfd6ff')));
+    }
+    return o;
+  }
+
+
+  function svgNeon() {
+    var o = '<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12002b"/><stop offset=".6" stop-color="#2a0a4f"/><stop offset="1" stop-color="#3b0a5c"/></linearGradient><linearGradient id="nsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset=".5" stop-color="#ff5fa8"/><stop offset="1" stop-color="#c13bff"/></linearGradient><filter id="ngl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="nclip"><rect x="150" y="70" width="260" height="130"/></clipPath></defs>';
+    o += '<rect width="560" height="420" rx="14" fill="url(#ng)"/><g clip-path="url(#nclip)"><circle cx="280" cy="170" r="62" fill="url(#nsun)"/>';
+    var i;
+    for (i = 0; i < 6; i++) o += '<rect x="210" y="' + (150 + i * 10 + i * i * 0.8) + '" width="140" height="' + (2 + i * 1.2) + '" fill="#2a0a4f"/>';
+    o += '</g><g stroke="#ff3bd1" stroke-width="1.3" opacity=".9">';
+    for (i = 0; i <= 8; i++) o += '<line x1="' + (280 + (i - 4) * 22) + '" y1="236" x2="' + (280 + (i - 4) * 120) + '" y2="420"/>';
+    for (i = 0; i < 6; i++) o += '<line x1="0" y1="' + (236 + Math.pow(i, 1.7) * 8) + '" x2="560" y2="' + (236 + Math.pow(i, 1.7) * 8) + '"/>';
+    o += '</g><rect x="0" y="232" width="560" height="4" fill="#19d3ff" filter="url(#ngl)"/>';
+    o += '<text class="ttl" data-up="1" data-max="20" x="280" y="50" text-anchor="middle" font-size="26" font-weight="bold" fill="#ff5fd8" filter="url(#ngl)" font-family="Helvetica,Arial,sans-serif" letter-spacing="4"></text>';
+    o += '<text class="art" data-up="1" data-max="30" x="280" y="68" text-anchor="middle" font-size="12" fill="#19d3ff" letter-spacing="5" font-family="Helvetica,Arial,sans-serif"></text>';
+    o += '<rect x="90" y="378" width="380" height="4" rx="2" fill="#4a2a7a"/><rect class="pf" data-w="380" x="90" y="378" width="0" height="4" rx="2" fill="#19d3ff"/><circle class="pc" data-x0="90" data-w="380" cx="90" cy="380" r="6" fill="#fff"/><rect data-seek="1" x="86" y="368" width="388" height="24" fill="#fff" fill-opacity="0"/>';
+    o += '<text class="tm" x="90" y="402" font-size="10" fill="#ff9be8" font-family="Helvetica,Arial,sans-serif">0:00</text><text class="td" x="470" y="402" text-anchor="end" font-size="10" fill="#ff9be8" font-family="Helvetica,Arial,sans-serif">0:00</text>';
+    o += sAct('prev', '<circle cx="225" cy="330" r="24" fill="#fff" fill-opacity="0"/>' + sIcon('prev', 225, 330, 22, '#19d3ff'));
+    o += sAct('play', '<circle cx="280" cy="330" r="25" fill="#12002b" fill-opacity=".5" stroke="#ff5fd8" stroke-width="2.5" filter="url(#ngl)"/>' + sSwap(280, 330, 20, '#ff5fd8'));
+    o += sAct('next', '<circle cx="335" cy="330" r="24" fill="#fff" fill-opacity="0"/>' + sIcon('next', 335, 330, 22, '#19d3ff'));
+    return o;
+  }
+  function svgMinimal() {
+    var o = '<rect width="560" height="420" rx="14" fill="#f3f0ea"/>';
+    o += '<rect x="150" y="60" width="150" height="150" rx="4" fill="#d9d2c4"/><text x="225" y="150" text-anchor="middle" font-size="64" fill="#fbf9f4" font-family="Georgia,serif">&#9834;</text>';
+    o += '<defs><clipPath id="mclip"><rect x="150" y="60" width="150" height="150" rx="4"/></clipPath></defs><image id="mcover" x="150" y="60" width="150" height="150" preserveAspectRatio="xMidYMid slice" clip-path="url(#mclip)" style="display:none"/>';
+    o += '<text class="ttl" data-max="19" x="320" y="104" font-size="24" fill="#1d1d1f" font-weight="200" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"></text>';
+    o += '<text class="art" data-max="26" x="320" y="130" font-size="14" fill="#8a857b" font-weight="300" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"></text>';
+    o += '<text class="cn" x="320" y="196" font-size="11" fill="#aaa49a" letter-spacing="2" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"></text>';
+    o += '<rect x="150" y="262" width="260" height="2" fill="#d9d2c4"/><rect class="pf" data-w="260" x="150" y="262" width="0" height="2" fill="#1d1d1f"/><circle class="pc" data-x0="150" data-w="260" cx="150" cy="263" r="5" fill="#1d1d1f"/><rect data-seek="1" x="146" y="250" width="268" height="26" fill="#fff" fill-opacity="0"/>';
+    o += '<text class="tm" x="150" y="286" font-size="11" fill="#8a857b" font-weight="300" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">0:00</text><text class="td" x="410" y="286" text-anchor="end" font-size="11" fill="#8a857b" font-weight="300" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">0:00</text>';
+    o += sAct('prev', '<circle cx="195" cy="334" r="26" fill="#fff" fill-opacity="0"/>' + sIcon('prev', 195, 334, 22, '#1d1d1f'));
+    o += sAct('play', '<circle cx="280" cy="334" r="26" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>' + sSwap(280, 334, 20, '#1d1d1f'));
+    o += sAct('next', '<circle cx="365" cy="334" r="26" fill="#fff" fill-opacity="0"/>' + sIcon('next', 365, 334, 22, '#1d1d1f'));
     return o;
   }
 
@@ -830,19 +850,20 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
     var defsHost = document.createElement('div');
     defsHost.innerHTML = '<svg width="0" height="0" style="position:absolute">' + SVG_DEFS + '</svg>';
     document.body.appendChild(defsHost);
-    var map = { sg_portatil: svgPortatil, sg_boombox: svgBoombox, sg_mini: svgMini, sg_discman: svgDiscman, sg_consola: svgConsola }, id;
+    var map = { sg_portatil: svgPortatil, sg_consola: svgConsola, sg_rueda: svgRueda, sg_retro: svgRetro, sg_viz: svgViz, sg_neon: svgNeon, sg_minimal: svgMinimal }, id;
     for (id in map) {
       if (map.hasOwnProperty(id)) $(id).innerHTML = '<svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid meet">' + BG + map[id]() + '</svg>';
     }
   })();
 
   function cut(s, n) { s = s || ''; return s.length > n ? s.substring(0, n - 1) + '…' : s; }
+  function upIf(e, t) { return e.getAttribute('data-up') ? t.toUpperCase() : t; }
   function setSvgText() {
     var t = $('np').textContent, a = $('np2').textContent, els, i;
     els = document.querySelectorAll('.stg .ttl');
-    for (i = 0; i < els.length; i++) els[i].textContent = cut(t, parseInt(els[i].getAttribute('data-max'), 10));
+    for (i = 0; i < els.length; i++) els[i].textContent = upIf(els[i], cut(t, parseInt(els[i].getAttribute('data-max'), 10)));
     els = document.querySelectorAll('.stg .art');
-    for (i = 0; i < els.length; i++) els[i].textContent = cut(a, parseInt(els[i].getAttribute('data-max'), 10));
+    for (i = 0; i < els.length; i++) els[i].textContent = upIf(els[i], cut(a, parseInt(els[i].getAttribute('data-max'), 10)));
   }
   (function () {
     var MO = window.MutationObserver || window.WebKitMutationObserver;
@@ -851,7 +872,7 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
   })();
 
   // Ecualizador animado (radiograbadora y minicomponente) y contador de tiempo
-  var eqCols = [], eqMini = [], vuNeedles = [];
+  var eqCols = [], eqMini = [], vuNeedles = [], eqRetro = [], vizBars = [], pfs = [], pts = [], pcs = [], rwTx = [], rwBg = [], rwKey = '';
   (function () {
     var bs = document.querySelectorAll('.bs'), i, c, mb = document.querySelectorAll('.mb');
     for (i = 0; i < bs.length; i++) {
@@ -860,9 +881,41 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
       eqCols[c].s[parseInt(bs[i].getAttribute('data-j'), 10)] = bs[i];
     }
     for (i = 0; i < mb.length; i++) eqMini.push({ e: mb[i], v: 1 });
+    var rb = document.querySelectorAll('.rb'), q;
+    for (i = 0; i < rb.length; i++) {
+      c = parseInt(rb[i].getAttribute('data-c'), 10);
+      if (!eqRetro[c]) eqRetro[c] = { v: 0, s: [] };
+      eqRetro[c].s[parseInt(rb[i].getAttribute('data-j'), 10)] = rb[i];
+    }
+    var vbs = document.querySelectorAll('.vb'), vrs = document.querySelectorAll('.vr'), vks = document.querySelectorAll('.vk');
+    for (i = 0; i < vbs.length; i++) vizBars.push({ e: vbs[i], r: vrs[i], k: vks[i], v: 4, pk: 4 });
+    pfs = document.querySelectorAll('.pf'); pts = document.querySelectorAll('.pt'); pcs = document.querySelectorAll('.pc');
+    rwTx = document.querySelectorAll('.rw'); rwBg = document.querySelectorAll('.rwb');
     var vn = document.querySelectorAll('.vun');
     for (i = 0; i < vn.length; i++) vuNeedles.push({ e: vn[i], cx: vn[i].getAttribute('data-cx'), cy: vn[i].getAttribute('data-cy'), v: 0 });
   })();
+  function retroRows() {
+    if (!rwTx.length) return;
+    var key = idx + '|' + songs.length + '|' + curPl, v = [], i, p, st, k, n, sg, rh;
+    if (key === rwKey) return;
+    rwKey = key;
+    for (i = 0; i < songs.length; i++) if (inPl(songs[i])) v.push(i);
+    p = v.indexOf(idx);
+    st = p < 0 ? 0 : Math.max(0, Math.min(p - 2, v.length - 6));
+    rh = document.querySelectorAll('.rh');
+    for (k = 0; k < 6; k++) {
+      n = st + k;
+      if (n < v.length) {
+        sg = songs[v[n]];
+        rwTx[k].textContent = cut((n + 1) + '. ' + (sg.artist ? sg.artist + ' - ' : '') + sg.title, 46);
+        rwTx[k].setAttribute('fill', v[n] === idx ? '#ffffff' : '#2cff6a');
+        rwBg[k].setAttribute('opacity', v[n] === idx ? '.6' : '0');
+        rh[k].setAttribute('data-i', v[n]);
+      } else {
+        rwTx[k].textContent = ''; rwBg[k].setAttribute('opacity', '0'); rh[k].setAttribute('data-i', '');
+      }
+    }
+  }
   function eqTick() {
     var play = !isPaused(), i, j, t, c, h, tm;
     for (i = 0; i < eqCols.length; i++) {
@@ -877,8 +930,31 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
       c = vuNeedles[i]; t = play ? (0.25 + Math.random() * 0.65) : 0; c.v += (t - c.v) * 0.35;
       c.e.setAttribute('transform', 'rotate(' + (-48 + c.v * 96) + ' ' + c.cx + ' ' + c.cy + ')');
     }
+    for (i = 0; i < eqRetro.length; i++) {
+      c = eqRetro[i]; t = play ? (1 + Math.random() * 7.5) : 0; c.v += (t - c.v) * 0.55;
+      for (j = 0; j < c.s.length; j++) c.s[j].setAttribute('opacity', j < c.v ? 1 : 0.12);
+    }
+    for (i = 0; i < vizBars.length; i++) {
+      c = vizBars[i];
+      t = play ? (14 + Math.pow(Math.random(), 1.4) * 216) : 4;
+      c.v += (t - c.v) * (t > c.v ? 0.55 : 0.25);
+      c.pk = Math.max(c.v, c.pk - 4);
+      h = Math.max(3, c.v);
+      c.e.setAttribute('y', 270 - h); c.e.setAttribute('height', h);
+      c.r.setAttribute('height', Math.max(1, h * 0.28));
+      c.k.setAttribute('y', 270 - c.pk - 4);
+    }
+    var pp = position(), dd = duration(), fr = (dd && dd > 0) ? Math.max(0, Math.min(1, pp / dd)) : 0, tdv = fmt(dd), el;
+    for (i = 0; i < pfs.length; i++) pfs[i].setAttribute('width', (parseFloat(pfs[i].getAttribute('data-w')) * fr).toFixed(1));
+    for (i = 0; i < pts.length; i++) pts[i].setAttribute('x', (parseFloat(pts[i].getAttribute('data-x0')) + parseFloat(pts[i].getAttribute('data-w')) * fr - parseFloat(pts[i].getAttribute('data-off'))).toFixed(1));
+    for (i = 0; i < pcs.length; i++) pcs[i].setAttribute('cx', (parseFloat(pcs[i].getAttribute('data-x0')) + parseFloat(pcs[i].getAttribute('data-w')) * fr).toFixed(1));
     tm = document.querySelectorAll('.tm');
-    for (i = 0; i < tm.length; i++) tm[i].textContent = fmt(position());
+    for (i = 0; i < tm.length; i++) tm[i].textContent = fmt(pp);
+    tm = document.querySelectorAll('.td');
+    for (i = 0; i < tm.length; i++) tm[i].textContent = tdv;
+    retroRows();
+    var cn = document.querySelectorAll('.cn');
+    for (i = 0; i < cn.length; i++) cn[i].textContent = idx >= 0 ? (idx + 1) + ' / ' + songs.length : '';
   }
   setInterval(eqTick, 150);
 
@@ -909,7 +985,21 @@ html,body{margin:0;height:100%;background:#15110d;color:#f1e6cf;font-family:-app
       if (el.getAttribute && el.getAttribute('data-act')) { act = el.getAttribute('data-act'); break; }
       el = el.parentNode;
     }
-    if (act) doAct(act);
+    if (act) { doAct(act); return; }
+    el = e.target;
+    while (el && el !== this) {
+      if (el.getAttribute && el.getAttribute('data-seek')) {
+        var rc = el.getBoundingClientRect(), f = (e.clientX - rc.left) / rc.width, d = duration();
+        if (d && rc.width) { f = Math.max(0, Math.min(0.999, f)); if (useWA) waSeekTo(d * f); else audio.currentTime = d * f; }
+        return;
+      }
+      if (el.getAttribute && el.getAttribute('data-row') !== null && el.getAttribute('data-row') !== undefined) {
+        var ri = el.getAttribute('data-i');
+        if (ri !== null && ri !== '') playIndex(parseInt(ri, 10));
+        return;
+      }
+      el = el.parentNode;
+    }
   });
   setPlayIcon();
 
